@@ -2,3 +2,4 @@ saida/
 entrega/
 *.p12
 *.jks
+__pycache__/

@@ -116,6 +116,9 @@ def teste_completo():
     foto('3-festa')
     p(clica('Blackout')); time.sleep(.8); q, _ = le(con); confere('blackout apaga', q[-1][1][5] == 0, str(q[-1][1][:12])); p(clica('Blackout')); time.sleep(.5)
 
+    p("document.querySelector('#aba-spider').click()"); p("document.querySelectorAll('.leds .gelatina')[6].click()"); time.sleep(.8); q, _ = le(con); s = q[-1][1][18:33]
+    confere('spider acende LED por LED', s[2] == 255 and s[10] == 255, str(s)); foto('3b-spider')
+    p("document.querySelector('#aba-laser').click()"); time.sleep(.6); foto('3c-laser'); p("document.querySelector('#aba-cenas').click()")
     print('-- queda'); n = len(a.conexoes); a.aceita = False; a.derruba()
     confere('percebe a queda', p.espera(ESTADO + "==='reconectando'", 6)); time.sleep(2); foto('4-reconectando'); a.aceita = True
     confere('volta sozinho', p.espera(ESTADO + "==='conectado'", 12)); time.sleep(1); con = a.conexoes[-1]; q, _ = le(con)
