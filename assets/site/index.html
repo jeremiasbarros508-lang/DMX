@@ -580,15 +580,16 @@ const novoMuve = (n, endereco, perfil) => ({
   id: novoId(), tipo: 'muve', nome: `Muve ${n}`, endereco, ligado: true, inverterPan: false, inverterTilt: false,
   pan: [.25, .75], tilt: [.13, .87], perfil: copia(perfil || PERFIL_MUVE)
 });
-const novoPar = (n, endereco) => ({
-  id: novoId(), tipo: 'par', nome: `PAR ${n}`, endereco, ligado: true,
+// A ordem é a dos PAR LED 18x12W RGBW no modo de 8 canais, como o CS-18641.
+const novoPar = (n, endereco, nome = `PAR ${n}`) => ({
+  id: novoId(), tipo: 'par', nome, endereco, ligado: true,
   funcoes: ['dimmer', 'vermelho', 'verde', 'azul', 'branco', 'estrobo', 'zero', 'zero']
 });
 
 // Laser: não existe tabela padrão. Só o canal 1 costuma ser o modo; o resto você marca olhando o manual.
 const FUNCAO_LASER = {
   outro: 'Não sei', liga: 'Liga e desliga', modo: 'Modo', biblioteca: 'Biblioteca', cena: 'Cena', dimmer: 'Brilho', desenho: 'Desenho', cor: 'Cor', estrobo: 'Estrobo', x: 'Posição de lado', y: 'Posição de altura',
-  giro: 'Giro', tamanho: 'Tamanho', velocidade: 'Velocidade', vermelho: 'Vermelho', verde: 'Verde', azul: 'Azul'
+  giro: 'Giro', viraX: 'Virar de lado', viraY: 'Virar de altura', pontos: 'Pontos', tamanho: 'Tamanho', velocidade: 'Velocidade', vermelho: 'Vermelho', verde: 'Verde', azul: 'Azul'
 };
 // Lasers RGB de animação (6 canais no modo simples): a mesma tabela aparece no manual de mais de uma marca.
 // O SOG-1100RGB não tem manual publicado; esta é a aposta até conferir no aparelho.
@@ -600,6 +601,19 @@ const LASER_ANIMACAO = {
 };
 const laserAnimacao = (n, endereco) => ({
   ...novoLaser(n, endereco, 6), modelo: 'animacao', funcoes: [...LASER_ANIMACAO.funcoes], efeitos: LASER_ANIMACAO.efeitos.map(([nome, v]) => ({ id: novoId(), nome, v: [...v] }))
+});
+// SOG-1600RGB: as lojas dizem 10 canais e ninguém publica a tabela. Esta é a de um laser RGB de 500 mW também com 10 canais.
+// Lasers da mesma potência só discordam na ordem do canal 1, por isso dá pra trocar ela na configuração.
+const LASER_1600 = {
+  funcoes: ['modo', 'desenho', 'giro', 'viraX', 'viraY', 'x', 'y', 'tamanho', 'cor', 'pontos'],
+  modos: { a: { desenho: 96, auto: 160, som: 224 }, b: { desenho: 224, auto: 96, som: 160 } },
+  efeitos: [['Apagado', null], ['Automático', 'auto'], ['Som', 'som'], ['Um desenho', 'desenho']],
+  parado: [0, 0, 0, 0, 64, 64, 32, 0, 0]
+};
+const modoDo1600 = (ordem, v) => v < 64 ? null : Object.keys(LASER_1600.modos.a).find(k => LASER_1600.modos[ordem][k] >> 6 === v >> 6);
+const laser1600 = (n, endereco) => ({
+  ...novoLaser(n, endereco), nome: n > 1 ? `Laser SOG-1600RGB ${n}` : 'Laser SOG-1600RGB', modelo: 'sog1600', ordem: 'a', funcoes: [...LASER_1600.funcoes],
+  efeitos: LASER_1600.efeitos.map(([nome, m]) => ({ id: novoId(), nome, v: m ? [LASER_1600.modos.a[m], ...LASER_1600.parado] : Array(10).fill(0) }))
 });
 const novoLaser = (n, endereco, canais = 10) => {
   const v = modo => Array.from({ length: canais }, (_, i) => i ? 0 : modo);
@@ -697,7 +711,7 @@ const dadosIniciais = () => ({
   cenas: cenasProntas(),
   sequencias: sequenciasProntas(),
   posicoes: [{ nome: 'Palco', x: .5, y: .8 }, { nome: 'Pista', x: .5, y: .2 }, { nome: 'Público', x: .2, y: .35 }],
-  ajustes: { taxa: 10, noEscuro: true, troca: 1000, velEstrobo: 80, retomar: true, bpm: 120, testado: false, jaConectou: false, adaptador: '', laserPronto: false, spiderPronto: false }
+  ajustes: { taxa: 10, noEscuro: true, troca: 1000, velEstrobo: 80, retomar: true, bpm: 120, testado: false, jaConectou: false, adaptador: '', laserPronto: false, spiderPronto: false, parPronto: false, laser1600Pronto: false }
 });
 
 // Confere tudo o que vem de fora (arquivo importado ou versão antiga salva).
@@ -715,7 +729,8 @@ function arrumarDados(d) {
       const funcoes = (lista(a.funcoes, f => umDe(f, Object.keys(FUNCAO_LASER), 'outro')) || []).slice(0, 40), padrao = novoLaser(1, endereco, Math.max(1, funcoes.length));
       const efeitos = (lista(a.efeitos, e => e && typeof e === 'object' ? { id: texto(e.id, novoId()), nome: texto(e.nome, 'Efeito', 24), v: padrao.funcoes.map((_, i) => Math.round(num(e.v?.[i], 0, 0, 255))) } : null) || []).slice(0, 60);
       const animacao = a.modelo === 'animacao' && igual(funcoes, LASER_ANIMACAO.funcoes);
-      return { ...padrao, modelo: animacao ? 'animacao' : 'outro', id, nome, ligado: a.ligado !== false, funcoes: funcoes.length ? funcoes : padrao.funcoes, efeitos: efeitos.length ? efeitos : padrao.efeitos };
+      const sog1600 = a.modelo === 'sog1600' && igual(funcoes, LASER_1600.funcoes);
+      return { ...padrao, modelo: animacao ? 'animacao' : sog1600 ? 'sog1600' : 'outro', ordem: a.ordem === 'b' ? 'b' : 'a', id, nome, ligado: a.ligado !== false, funcoes: funcoes.length ? funcoes : padrao.funcoes, efeitos: efeitos.length ? efeitos : padrao.efeitos };
     }
     const m = novoMuve(1, endereco), q = a.perfil || {}, faixa = (v, padrao) => Array.isArray(v) ? [num(v[0], padrao[0], 0, 1), num(v[1], padrao[1], 0, 1)] : padrao;
     const perfil = m.perfil;
@@ -750,7 +765,7 @@ function arrumarDados(d) {
     posicoes: posicoes?.length ? posicoes.slice(0, 3) : p.posicoes,
     ajustes: {
       taxa: Math.round(num(a.taxa, 10, 5, 20)), noEscuro: a.noEscuro !== false, troca: num(a.troca, 1000, 0, 10000), velEstrobo: num(a.velEstrobo, 80, 1, 100),
-      retomar: a.retomar !== false, bpm: num(a.bpm, 120, 40, 220), testado: !!a.testado, jaConectou: !!a.jaConectou, adaptador: texto(a.adaptador, ''), laserPronto: !!a.laserPronto, spiderPronto: !!a.spiderPronto
+      retomar: a.retomar !== false, bpm: num(a.bpm, 120, 40, 220), testado: !!a.testado, jaConectou: !!a.jaConectou, adaptador: texto(a.adaptador, ''), laserPronto: !!a.laserPronto, spiderPronto: !!a.spiderPronto, parPronto: !!a.parPronto, laser1600Pronto: !!a.laser1600Pronto
     }
   };
 }
@@ -779,13 +794,18 @@ function enderecoLivre(tamanho) {
   const fim = Math.max(0, ...dados.aparelhos.map(a => a.endereco + canaisDe(a) - 1)) + 1;
   return fim + tamanho - 1 <= 512 ? fim : 1;
 }
-// O laser e o spider já vêm no painel. Entram uma vez só, inclusive pra quem usava a versão antiga: se você tirar, não voltam.
+// Os equipamentos do Jeremias já vêm no painel. Cada um entra uma vez só, inclusive pra quem usava a versão antiga: se você tirar, não voltam.
 function trazerEquipamentos() {
   const novos = [];
-  for (const [marca, tem, cria] of [['laserPronto', lasers, () => laserAnimacao(1, enderecoLivre(6))], ['spiderPronto', spiders, () => novoSpider(1, enderecoLivre(SPIDER.canais.length))]]) {
+  for (const [marca, tem, cria] of [
+    ['laserPronto', () => lasers().length, () => laserAnimacao(1, enderecoLivre(6))],
+    ['spiderPronto', () => spiders().length, () => novoSpider(1, enderecoLivre(SPIDER.canais.length))],
+    ['parPronto', () => dados.aparelhos.some(a => a.nome.includes('18641')), () => novoPar(1, enderecoLivre(8), 'PAR LED CS-18641')],
+    ['laser1600Pronto', () => lasers().some(a => a.modelo === 'sog1600'), () => laser1600(1, enderecoLivre(10))]
+  ]) {
     if (dados.ajustes[marca]) continue;
     dados.ajustes[marca] = true;
-    if (!tem().length) { const a = cria(); dados.aparelhos.push(a); novos.push(a); }
+    if (!tem()) { const a = cria(); dados.aparelhos.push(a); novos.push(a); }
     salvar();
   }
   return novos;
@@ -1028,7 +1048,7 @@ function canaisDoSpider(a, apagado) {
 }
 
 const laserDe = a => motor.laser[a.id] ??= { efeito: a.efeitos[0].id, v: [...a.efeitos[0].v], mexido: false };
-const laserArmado = a => !motor.mudos[a.id] && !igual(laserDe(a).v, a.efeitos[0].v) && laserDe(a).v[a.funcoes.indexOf('liga')] !== 0;
+const laserArmado = a => !motor.mudos[a.id] && !igual(laserDe(a).v, a.efeitos[0].v) && laserDe(a).v[a.funcoes.indexOf('liga')] !== 0 && !(a.modelo === 'sog1600' && laserDe(a).v[0] < 64);
 const laserAceso = a => a.ligado && !motor.blackout && motor.geral > 0 && laserArmado(a);
 // Sem canal de estrobo, quem pisca é o painel, ligando e desligando. O limite são os quadros por segundo.
 const piscaApagado = () => motor.t / 1000 * naFaixa([1, dados.ajustes.taxa / 3], dados.ajustes.velEstrobo / 100) % 1 >= .5;
@@ -1043,7 +1063,7 @@ function canaisDoLaser(a, apagado) {
   return Uint8Array.from(laserDe(a).v, (v, i) => {
     const f = a.funcoes[i];
     if (f === 'dimmer') return Math.round(v * motor.geral / 100);
-    if (f === 'liga' && pisca && !a.funcoes.includes('estrobo')) return piscaApagado() ? 0 : v;
+    if ((f === 'liga' || f === 'modo' && a.modelo === 'sog1600') && pisca && !a.funcoes.includes('estrobo')) return piscaApagado() ? 0 : v;
     if (f === 'cor' && a.modelo === 'animacao' && motor.estroboCor && motor.estroboCor.modo === 'fixa') return corProLaser();
     if (f === 'estrobo' && pisca) return Math.round(naFaixa([10, 255], dados.ajustes.velEstrobo / 100));
     return f in rgb && motor.estroboCor ? (rgb[f] > 110 ? 255 : 0) : v;
@@ -2445,15 +2465,18 @@ function telaLaser() {
     aoPintar(() => b.setAttribute('aria-pressed', String(s().efeito === e.id && !s().mexido)));
     return b;
   }), tecla('grande.nova-cor', { onclick: () => editarEfeito(a, null) }, icone('gravar'), h('span', null, 'Gravar efeito')));
-  const faixas = h('div.canais-mao', null, a.funcoes.map((f, i) => deslizante({
-    rotulo: `${i + 1}. ${f === 'outro' ? 'Canal ' + (i + 1) : FUNCAO_LASER[f]}`, max: 255, formato: v => String(v), ler: () => s().v[i], gravar: v => { manda(); s().v[i] = v; s().mexido = true; pedirPintura(); }
+  const sog = a.modelo === 'sog1600', faixas = h('div.canais-mao', null, a.funcoes.map((f, i) => sog && !i ? null : deslizante({
+    rotulo: `${i + 1}. ${f === 'outro' ? 'Canal ' + (i + 1) : FUNCAO_LASER[f]}`, max: 255, formato: v => String(v), ler: () => s().v[i], gravar: v => { manda(); s().v[i] = v; if (sog && s().v[0] < 64) s().v[0] = LASER_1600.modos[a.ordem].desenho; s().mexido = true; pedirPintura(); }
   })));
   const pronto = a.modelo === 'animacao';
   return [
     todos.length > 1 && escolha('Laser', todos.map(x => [x.id, x.nome]), () => a.id, id => { laserAtual = id; refaz(); }),
     h('section.grupo', null, h('h2', null, 'Efeitos'), h('p.ajuda', null, 'Toque pra ligar e toque de novo pra apagar. Segure um pra mudar. Nunca aponte o laser pra altura dos olhos.'), efeitos),
     pronto && controlesDaAnimacao(a, s, manda),
-    !pronto && h('section.grupo', null, h('h2', null, 'Canais'), h('p.ajuda', null, 'Mexa aqui, e quando gostar toque em Gravar efeito. Automático, Som e Manual usam os valores mais comuns do canal 1: se no seu laser for diferente, arraste o canal 1 até achar e segure o botão pra corrigir.'), faixas),
+    sog && h('section.grupo', null, h('h2', null, 'Desenho'),
+      escolha('Quem comanda', [['desenho', 'Você'], ['auto', 'Automático'], ['som', 'No som']], () => modoDo1600(a.ordem, s().v[0]), m => { manda(); s().v[0] = LASER_1600.modos[a.ordem][m]; s().mexido = true; pedirPintura(); }),
+      h('p.ajuda', null, 'Em quase todos, até a metade fica parado e da metade pra cima se mexe sozinho. Quando gostar, toque em Gravar efeito.'), faixas),
+    !pronto && !sog && h('section.grupo', null, h('h2', null, 'Canais'), h('p.ajuda', null, 'Mexa aqui, e quando gostar toque em Gravar efeito. Automático, Som e Manual usam os valores mais comuns do canal 1: se no seu laser for diferente, arraste o canal 1 até achar e segure o botão pra corrigir.'), faixas),
     h('div.acoes.esquerda', null, tecla('', { onclick: () => configurarLaser(a) }, 'Endereço e canais'))
   ];
 }
@@ -2510,14 +2533,21 @@ function fichaDoLaser(a, monta) {
     if (q > 0) { a.funcoes.push('outro'); a.efeitos.forEach(e => e.v.push(0)); } else { a.funcoes.pop(); a.efeitos.forEach(e => e.v.pop()); }
     delete motor.laser[a.id]; motor.cru = null; salvar(); monta();
   };
-  const modelo = escolha('Modelo', [['animacao', 'SOG-1100RGB'], ['outro', 'Outro laser']], () => a.modelo, v => {
+  const modelo = escolha('Modelo', [['animacao', 'SOG-1100RGB'], ['sog1600', 'SOG-1600RGB'], ['outro', 'Outro laser']], () => a.modelo, v => {
     if (v === a.modelo) return;
-    const novo = (v === 'animacao' ? laserAnimacao : novoLaser)(1, a.endereco);
-    const troca = () => { Object.assign(a, { modelo: v, funcoes: novo.funcoes, efeitos: novo.efeitos }); delete motor.laser[a.id]; motor.cru = null; dados.cenas.forEach(c => { if (c.luz.laser) c.luz.laser = null; }); salvar(); monta(); };
+    const novo = ({ animacao: laserAnimacao, sog1600: laser1600, outro: novoLaser })[v](1, a.endereco);
+    const troca = () => { Object.assign(a, { modelo: v, ordem: 'a', funcoes: novo.funcoes, efeitos: novo.efeitos }); delete motor.laser[a.id]; motor.cru = null; dados.cenas.forEach(c => { if (c.luz.laser) c.luz.laser = null; }); salvar(); monta(); };
     if (a.efeitos.length > 4) confirmar('Trocar o modelo', 'Os efeitos gravados neste laser vão ser apagados.', 'Trocar', troca); else troca();
   });
   if (a.modelo === 'animacao') return [modelo, h('p.ajuda', null, `No laser, aperte MENU até o visor mostrar E com um número (modo simples) e use UP e DOWN até E${String(a.endereco).padStart(3, '0')}.`),
     h('p.ajuda', null, 'Não achei o manual do SOG-1100RGB. Esta tabela é a dos lasers RGB de animação parecidos com ele. Se algum botão fizer outra coisa, escolha Outro laser e monte pela tabela do manual.')];
+  if (a.modelo === 'sog1600') {
+    // Leva os efeitos gravados e o que está saindo pra nova ordem do canal 1.
+    const vira = para => { const de = a.ordem, muda1 = v => { const m = modoDo1600(de, v[0]); if (m) v[0] = LASER_1600.modos[para][m]; }; if (de === para) return; a.efeitos.forEach(e => muda1(e.v)); muda1(laserDe(a).v); a.ordem = para; salvar(); pedirPintura(); };
+    return [modelo, h('p.ajuda', null, `No laser, aperte MENU até o visor mostrar uma letra e um número, use UP e DOWN até ${String(a.endereco).padStart(3, '0')} e confirme em ENTER.`),
+      escolha('Se Automático, Som e Um desenho saírem trocados, mude aqui', [['a', 'Ordem 1'], ['b', 'Ordem 2']], () => a.ordem, vira),
+      h('p.ajuda', null, 'Não achei o manual do SOG-1600RGB. As lojas dizem que são 10 canais, e esta é a tabela de um laser parecido com 10 canais. Se ainda assim não bater, escolha Outro laser e monte pela tabela do manual.')];
+  }
   return [modelo, h('p.ajuda', null, `Se o laser tiver chavinhas em vez de visor, o endereço ${a.endereco} é: ${chavinhas(a.endereco).length > 1 ? 'chaves' : 'chave'} ${listaDe(chavinhas(a.endereco))} em ON. Em muitos, a chave 10 escolhe entre DMX e automático.`),
     h('p.ajuda', null, 'Copie a ordem da tabela DMX do manual. Marcando Estrobo, Vermelho, Verde e Azul, o laser acompanha a aba Estrobo.'),
     h('div.funcoes', null, a.funcoes.map((f, i) => {
@@ -2531,7 +2561,7 @@ function configurarLaser(a) {
   const corpo = h('div.aparelhos');
   const monta = () => {
     const aviso = h('p.erro', null, conflitoDe(a)), end = h('input', { type: 'number', min: '1', max: '512', value: String(a.endereco), inputmode: 'numeric', 'aria-label': 'Endereço DMX', onchange: () => { a.endereco = Math.round(num(end.value, a.endereco, 1, 512)); salvar(); monta(); } });
-    corpo.replaceChildren(h('p', null, `Ligue o cabo na saída DMX do muve e na entrada do laser. Endereço do laser: ${a.endereco}.`),
+    corpo.replaceChildren(h('p', null, `Ligue o cabo no DMX OUT do último equipamento da fila e no DMX IN do laser. Endereço do laser: ${a.endereco}.`),
       h('div.linha-aparelho', null, h('label.campo.estreito', null, h('span', null, 'Endereço'), end), h('span.dica', null, `Canais ${a.endereco} a ${a.endereco + canaisDe(a) - 1}`)), aviso, ...fichaDoLaser(a, monta));
   };
   monta();
@@ -2575,20 +2605,22 @@ function telaSpider() {
       tecla('', { onclick: () => confirmar('Resetar o spider', 'As barras vão se mexer sozinhas até achar a posição inicial.', 'Resetar', () => { motor.resetSpider[a.id] = agora() + TEMPO_RESET; pedirPintura(); setTimeout(pedirPintura, TEMPO_RESET + 60); avisa('Resetando. Espere as barras pararem.'); }) }, 'Resetar'))
   ];
 }
-function configurarSpider(a) {
-  const corpo = h('div.aparelhos'), a001 = () => 'A' + String(a.endereco).padStart(3, '0');
+// Janela com os passos pra ligar o equipamento e o endereço dele.
+function janelaDeLigar(a, passos, nota) {
+  const corpo = h('div.aparelhos');
   const monta = () => {
     const end = h('input', { type: 'number', min: '1', max: '512', value: String(a.endereco), inputmode: 'numeric', 'aria-label': 'Endereço DMX', onchange: () => { a.endereco = Math.round(num(end.value, a.endereco, 1, 512)); salvar(); monta(); } });
-    corpo.replaceChildren(h('ol.passos', null,
-      h('li', null, 'Ligue o cabo no DMX OUT do último equipamento da fila e no DMX IN do spider.'),
-      h('li', null, 'No menu dele, em ', h('b', null, 'CHND'), ', escolha ', h('b', null, '15CH'), '.'),
-      h('li', null, 'Em ', h('b', null, 'ADDR'), ', coloque ', h('b', null, a001()), '.')),
-      h('div.linha-aparelho', null, h('label.campo.estreito', null, h('span', null, 'Endereço'), end), h('span.dica', null, `Canais ${a.endereco} a ${a.endereco + canaisDe(a) - 1}`)), h('p.erro', null, conflitoDe(a)),
-      h('p.ajuda', null, 'A ShowTech não publica a tabela do ST-803. Esta é a de spiders com os mesmos LEDs e os mesmos modos. Se alguma cor sair trocada, confira a tabela do manual.'));
+    corpo.replaceChildren(h('ol.passos', null, h('li', null, `Ligue o cabo no DMX OUT do último equipamento da fila e no DMX IN deste.`), ...passos('A' + String(a.endereco).padStart(3, '0')).map(p => h('li', null, p))),
+      h('div.linha-aparelho', null, h('label.campo.estreito', null, h('span', null, 'Endereço'), end), h('span.dica', null, `Canais ${a.endereco} a ${a.endereco + canaisDe(a) - 1}`)), h('p.erro', null, conflitoDe(a)), h('p.ajuda', null, nota));
   };
   monta();
   const j = janela('Configurar ' + a.nome, [corpo, h('div.acoes', null, tecla('principal', { onclick: () => j.fechar() }, 'Pronto'))], { aoFechar: () => abrirTela(telaAtual) });
 }
+const configurarSpider = a => janelaDeLigar(a, end => [['No menu dele, em ', h('b', null, 'CHND'), ', escolha ', h('b', null, '15CH'), '.'], ['Em ', h('b', null, 'ADDR'), ', coloque ', h('b', null, end), '.']],
+  'A ShowTech não publica a tabela do ST-803. Esta é a de spiders com os mesmos LEDs e os mesmos modos. Se alguma cor sair trocada, confira a tabela do manual.');
+const configurarPar = a => janelaDeLigar(a, end => [['No visor dele, deixe em ', h('b', null, end), '. A letra A é o modo de 8 canais e a d é o de 4.']],
+  'Ele segue a cor, o brilho e o estrobo das cenas. Não achei o manual do CS-18641: esta é a ordem dos PAR LED de 18 LEDs RGBW. Se uma cor sair trocada, corrija em Ajustes, Aparelhos, Função de cada canal.');
+const configurarEquipamento = a => (a.tipo === 'laser' ? configurarLaser : a.tipo === 'spider' ? configurarSpider : configurarPar)(a);
 function adicionarSpider() {
   const a = novoSpider(spiders().length + 1, enderecoLivre(SPIDER.canais.length));
   dados.aparelhos.push(a); novoNoPalco(a); salvar(); spiderAtual = a.id;
@@ -2863,9 +2895,9 @@ function secaoAparelhos() {
         ? h('details.mais', null, h('summary', null, 'Limites de movimento'), h('p.ajuda', null, 'A janela do palco vai de um limite ao outro. A cabeça se mexe enquanto você ajusta.'), h('div.lado-a-lado', null, limites('Pan', 'pan', 'x'), limites('Tilt', 'tilt', 'y')))
         : a.tipo === 'spider' ? h('div.acoes.esquerda', null, tecla('', { onclick: () => configurarSpider(a) }, 'Como ligar'))
         : a.tipo === 'laser' ? h('details.mais', { open: laserAberto === a.id, ontoggle: e => { if (e.target.open) laserAberto = a.id; else if (laserAberto === a.id && e.target.isConnected) laserAberto = null; } }, h('summary', null, 'Função de cada canal'), fichaDoLaser(a, monta))
-        : h('details.mais', null, h('summary', null, 'Função de cada canal'), h('p.ajuda', null, 'Copie a ordem da tabela DMX do manual do PAR. Ele acompanha a cor e o brilho das cenas.'),
+        : [h('div.acoes.esquerda', null, tecla('', { onclick: () => configurarPar(a) }, 'Como ligar')), h('details.mais', null, h('summary', null, 'Função de cada canal'), h('p.ajuda', null, 'Copie a ordem da tabela DMX do manual do PAR. Ele acompanha a cor e o brilho das cenas.'),
           h('div.funcoes', null, a.funcoes.map((f, i) => { const s = h('select', { 'aria-label': `Canal ${i + 1}`, onchange: () => { a.funcoes[i] = s.value; salvar(); } }, Object.entries(FUNCAO_PAR).map(([k, n]) => h('option', { value: k }, n))); s.value = f; return h('label.campo', null, h('span', null, `Canal ${i + 1}`), s); })),
-          h('div.acoes.esquerda', null, tecla('', { onclick: () => { if (a.funcoes.length < 32) a.funcoes.push('zero'); salvar(); monta(); } }, 'Mais um canal'), tecla('', { onclick: () => { if (a.funcoes.length > 1) a.funcoes.pop(); salvar(); monta(); } }, 'Tirar o último'))),
+          h('div.acoes.esquerda', null, tecla('', { onclick: () => { if (a.funcoes.length < 32) a.funcoes.push('zero'); salvar(); monta(); } }, 'Mais um canal'), tecla('', { onclick: () => { if (a.funcoes.length > 1) a.funcoes.pop(); salvar(); monta(); } }, 'Tirar o último')))],
       dados.aparelhos.length > 1 && h('div.acoes', null, tecla('perigo', { onclick: () => confirmar('Tirar aparelho', `"${a.nome}" sai do painel.`, 'Tirar', () => { dados.aparelhos = dados.aparelhos.filter(x => x !== a); salvar(); monta(); atualizarAbas(); }) }, 'Tirar')));
   };
   monta();
@@ -3110,8 +3142,8 @@ const novosNoPainel = trazerEquipamentos();
 document.body.prepend(h('div.mesa', { id: 'mesa' }, montarTopo(), montarPalco(),
   h('section.placa.corpo', null, montarAbas(), h('main.tela', { id: 'tela', role: 'tabpanel', tabindex: '-1' })), montarComando()));
 abrirTela('cenas');
-if (novosNoPainel.length) avisa(`${novosNoPainel.map(a => `${a.nome} (endereço ${a.endereco})`).join(' e ')} já no painel.`, novosNoPainel.length > 1 ? { nome: 'Ver', aoTocar: abrirAparelhos }
-  : { nome: 'Configurar', aoTocar: () => { const a = novosNoPainel[0]; controlar(a.id); (a.tipo === 'laser' ? configurarLaser : configurarSpider)(a); } }, 15000);
+if (novosNoPainel.length) avisa(novosNoPainel.length > 2 ? `${novosNoPainel.length} equipamentos já no painel. Veja o endereço de cada um.` : `${novosNoPainel.map(a => `${a.nome} (endereço ${a.endereco})`).join(' e ')} já no painel.`, novosNoPainel.length > 1 ? { nome: 'Ver', aoTocar: abrirAparelhos }
+  : { nome: 'Configurar', aoTocar: () => { const a = novosNoPainel[0]; controlar(a.id); configurarEquipamento(a); } }, 15000);
 
 ligarRelogio(() => { const t = agora(); avancar(t); tiqueOuvido(t); tiqueSaida(t); });
 
