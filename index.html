@@ -2059,7 +2059,7 @@ function fichaDoLaser(a, monta) {
     if (a.efeitos.length > 4) confirmar('Trocar o modelo', 'Os efeitos gravados neste laser vão ser apagados.', 'Trocar', troca); else troca();
   });
   if (a.modelo === 'animacao') return [modelo, h('p.ajuda', null, `No laser, aperte MENU até o visor mostrar E com um número (modo simples) e use UP e DOWN até E${String(a.endereco).padStart(3, '0')}.`),
-    h('p.ajuda', null, 'Não achei o manual do SOG-1100RGB. Esta tabela é a dos lasers RGB de animação iguais a ele. Se algum botão fizer outra coisa, escolha Outro laser e monte pela tabela do manual.')];
+    h('p.ajuda', null, 'Não achei o manual do SOG-1100RGB. Esta tabela é a dos lasers RGB de animação parecidos com ele. Se algum botão fizer outra coisa, escolha Outro laser e monte pela tabela do manual.')];
   return [modelo, h('p.ajuda', null, `Se o laser tiver chavinhas em vez de visor, o endereço ${a.endereco} é: ${chavinhas(a.endereco).length > 1 ? 'chaves' : 'chave'} ${listaDe(chavinhas(a.endereco))} em ON. Em muitos, a chave 10 escolhe entre DMX e automático.`),
     h('p.ajuda', null, 'Copie a ordem da tabela DMX do manual. Marcando Estrobo, Vermelho, Verde e Azul, o laser acompanha a aba Estrobo.'),
     h('div.funcoes', null, a.funcoes.map((f, i) => {
