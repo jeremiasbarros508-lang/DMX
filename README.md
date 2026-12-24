@@ -39,6 +39,8 @@ Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo
 - **Equipamentos:** a faixa de cima tem um botão pra cada um. Toque no nome pra controlar só ele, ou em **Todos**. O botão de ligar acende e apaga só aquele. O **+** adiciona mais. **Desligar tudo**, do lado do Blackout, apaga todos e para sequências e movimento.
 - **Laser:** já vem no painel, no endereço 13. Pra colocar outro, use o **+**. Já vem com a tabela dos lasers RGB de animação (SOG-1100RGB, modo simples de 6 canais); pra outro modelo, escolha **Outro laser** e copie a tabela do manual. Ligue o DMX OUT do muve no DMX IN do laser. Ele fica apagado ao abrir o painel e no blackout.
 - **Spider ST-803:** já vem no painel, no endereço 19. No menu dele, `CHND` em **15CH** e `ADDR` em **A019**. Ele acompanha a cor e o brilho das cenas; na aba **Spider** você acende cada LED das duas barras e escolhe os programas internos. A tabela é a de spiders iguais no papel (8 LEDs de 5 W, 15 canais), porque o fabricante não publica a dele.
+- **PAR LED CS-18641:** já vem no painel, no endereço 34. No visor dele, **A034** (modo de 8 canais). Ele segue a cor, o brilho e o estrobo das cenas. A tabela é a dos PAR LED 18x12W RGBW: dimmer, vermelho, verde, azul, branco, estrobo, programa e velocidade.
+- **Laser SOG-1600RGB:** já vem no painel, no endereço 42, com 10 canais. O fabricante não publica a tabela; esta é a de um laser RGB parecido. Se Automático, Som e Um desenho saírem trocados, mude a ordem em **Endereço e canais**.
 - Nunca aponte o laser pra altura dos olhos.
 - No teclado do notebook: espaço é o blackout, 1 a 9 entram nas cenas, as setas apontam o feixe.
 - Dá pra adicionar outros muves, spiders, lasers e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
