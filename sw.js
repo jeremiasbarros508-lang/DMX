@@ -1,6 +1,6 @@
 // Guarda o painel no aparelho pra ele abrir sem internet.
 // Com internet, busca a versão mais nova; se demorar mais de 2,5 s, usa a guardada.
-const PREFIXO = 'painel-do-muve-', CACHE = PREFIXO + '2';
+const PREFIXO = 'painel-do-muve-', CACHE = PREFIXO + '3';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-recorte.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())));

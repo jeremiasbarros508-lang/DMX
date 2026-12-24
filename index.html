@@ -189,10 +189,12 @@ input[type=number] { width: 88px; }
 .gelatina { flex-direction: column; gap: 5px; padding: 6px 4px 7px; font-size: 14px; min-width: 0; }
 .gelatina i { width: calc(100% - 4px); height: 34px; border-radius: 3px; background: var(--gel); }
 .gelatina b { color: #ffc94d; margin-left: 3px; }
-.gelatina[aria-pressed=true] { --led: var(--gel); }
+.gelatina[aria-pressed=true] { --led: var(--tom, var(--gel)); }
+.nova-cor { color: var(--fraco); justify-content: center; }
 .resumo .gelatina { display: flex; background: none; }
 .discos { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
 .tela :is(.gelatinas, .discos) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.tela .duplas { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
 .disco { flex-direction: column; gap: 4px; padding: 6px 4px 7px; font-size: 14px; min-width: 0; }
 .disco svg { width: 46px; height: 46px; fill: #f2f4f6; }
 .disco .chapa { fill: #000; }
@@ -202,7 +204,7 @@ input[type=number] { width: 88px; }
 
 /* ---- movimento ---- */
 .formas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-@container corpo (max-width: 645px) { .tela :is(.gelatinas, .discos), .formas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container corpo (max-width: 645px) { .tela :is(.gelatinas:not(.duplas), .discos), .formas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .forma { flex-direction: column; gap: 4px; padding: 8px 6px; font-size: 15px; min-width: 0; }
 .forma span { min-height: 35px; display: grid; place-items: center; }
 .forma svg { width: 100%; max-width: 78px; height: 48px; fill: none; stroke: var(--fraco); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -318,7 +320,8 @@ summary::after { content: ""; width: 9px; height: 9px; border: solid var(--fraco
   .palco .deslizante { grid-template-columns: auto 1fr; align-items: center; gap: 0 12px; } .palco .pontas, .palco .linha output { display: none; }
   .comando { flex-wrap: wrap; gap: 6px; padding-top: 2px; } .fader { flex-basis: 100%; } .trilho { height: 48px; }
   .pancadas { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px; } .grande, .corte { min-height: 54px; min-width: 0; }
-  .abas { padding: 0 4px; gap: 0; } .abas button { padding: 4px 11px; min-height: 48px; font-size: 16px; }
+  .abas { padding: 0 4px; gap: 0; } .abas button { padding: 4px 7px; min-height: 48px; font-size: 16px; }
+  .abas button { flex: 1 0 auto; min-width: 44px; }
   .tela { padding: 12px; } .grade-cenas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .barra > span { display: none; }
   .convite { flex-direction: column; align-items: stretch; }
@@ -336,7 +339,8 @@ summary::after { content: ""; width: 9px; height: 9px; border: solid var(--fraco
   .grande { min-height: 50px; } .corte { min-height: 58px; } .pancadas { gap: 7px; } .comando { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
-@media (max-width: 379px) { .abas { padding: 0 2px; } .abas button { padding: 4px 6px; font-size: 15px; min-width: 44px; } }
+@media (max-width: 379px) { .abas { padding: 0 2px; } .abas button { padding: 4px 3px; font-size: 14px; } }
+@media (min-width: 380px) and (max-width: 419px) { .abas { padding: 0 2px; } .abas button { padding: 4px 4px; font-size: 15px; } }
 .mais ul + .acoes { margin-top: 12px; }
 /* Fontes embutidas: Barlow Semi Condensed e Kalam, licença OFL (LICENCAS.md) */
 @font-face { font-family: Painel; font-weight: 500; font-display: block; src: url(data:font/woff2;base64,d09GMgABAAAAAElkABEAAAAAp6AAAEkBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEUG6J6HINuBmAAg2YIgSAJnBURCAqB8SyBz2UBNgIkA4c0C4NcAAQgBYNKByAMgVYb0ZMV022ecjsAUbLrq8tIROA8oHJGLj2KeslJ/aj4/3tyY4hgP4q13vYNSKEgZcEFo61pGFULJi8ULi/0nnOG83ekw4Jw3eQSxJKgh7qNpLqzRhwkifNpJLuyksVisThTyHh+9l9fuwb+geF8XawqFL+UWqQBD+9+L/HWqJxR7wxbYYtPBic4QmOf5PrP02l/7hsmqdOmStOphQXwIXT3g2sqPP/9GLRz31/xpl7CNnPEdfpmQiEkhroSOskbQ6IU8Ts8btpDeEDyZkVaqCBJIcEkSKGFgBdpqVCj1HydSrd11s3vfKI30ZOdd2cm+6e2+2f1++lcwvcCMuMjbNoqgyRj1FbeTYVsjcHxJNT7eAEuokU6beZ2705ayQ6B7AAqVth5AJAe8Jr+myJd+RVB+abZ0v4AkaWV98HTVJkAwaH6fFMGCpnz8wWhKys1jJy7ZHIW2DogRBWuO9GJLEP3e/9adDacFY4HNpCBRSP/rLp7kZdHOvVufa0PEgcBtjVZm1WyC2sAwOYCmQU+n07/uyMwSrJkIDm2ZI3IQBrJmHhMyc/zywO0l7hcbgqq2j3JAlXf/t9Wv6q69z7p/qKO2YoN2siSLEsyvAHO0ER4uKeThYwo/iFaQMD+o07jYeqxDp7uH5B9QAWUnaQI+odS42aYM8zapieXp+xSRUt0Eh5QU/y3SZdZPKBA6u6CSpw+Zq6W2mKT1DEep0E4lGgtZ3eTGSTGMx5/j+M1Ev+/aa/0PV2NSx+XWgHZtQGRGdsdzf5Z6f1x6bJceol+bSj98JiQlFZYaYcH8sAAwhOep7/XNAcwgHX8uaW0mwBlQsFW6GtisqKlCn5e0v17U7X2/V1SAh0JR/Ei5Ug5xVbpYpze1zSL9/9iw99F2IUoBAVwYZoEScsIDiBh6rAg7QMg+YbOFC8nXUgdRVgyCNo+hsu8lN1diKlKobqqdFtfLNr2iupM9rPeiUGsa4kQIeTu79VyyL31HbR2//asZhkxYsggjVTd1t17/2O4rLJNztKT/73G2AQihg0M1n29FQQwkf03Z3QYGdHQIjYMiMIb8ReGRIhAoiQjadKRLHlIgSKkRA1Spw3p0o30GoIMMwwZYTQyxiTMJpswW2xBttmG7LADOeIIQgA1d+HYxcv55TB7/5WRg2GGB8DIEYDee2P4YMgABiCMmH6MjGdmjhcnkYg7HmAqWaZi7Wq16zXUeFO97VNfY3hTvQf4y1/U5phDY6edTJBpVWOmFTUdYab12IySmGn19k6rUYnJC3hdxM2pG2verLiKZA1J3mF9cXpJ79CLwjL3F8nmNhglw7IPNJoR3oBZNtiIJDPzvOpUMgaHORBB9ITanT9zXiWTAiaf6R0WQiph5J6lOaMjWKCnIAsGzzsFWnq66UacbST1Cit/6/Cdk1H9Ai//fEyfT60L0JeD2Fi0sWIpGMWz0uqWpcSErGYsMlm//np+XA5LwVeeKxjxwnDr1B+SqWmYMGXGnA1bTly5cefBkzcfvvz4CxAlVqZ8PfoMN3rAdf1tDiaopEgcMgchutJIZEmWWI04gScQSWSqMrCk8CpFlJEVi+qq6NZAabPWf+EJm6tq2PvAE4gkMlWprpSmu0xiqsQcLFiyomUdG1OpbzdDaQqXuBbiRtx58OQdH4ofve5fVkBhsV0VR+IlSJQkWUorranSZciUJVuOXHnJN1cLGq223eqQBmjUpFmL1rQh7aZ0IJ0uXb9391BPpXq7qq+L+mGQwYa0hnbasO3wbhuRZCSM2o6u0HhnJqCc2GgDdTYrs5HfUJ3TXkuaimxVEu8vsjnp/Spaa1hNRN0gsqYoZ7GAOEA8IAGQCEgCJANSAGk9lN7LkClLthy58rYF1WtI0ghNmrVo1ZZO07a7tIm0nV2z3yhLaOhqI8f4lYAxkASVxXFCvYaq+RfFNgTigX97I4MlZ4BcyUxISYLKkMSTf0dMtGUyITMjy941cjAie1uGsilBS6wIxeU6GBkVw/QRwWKeTuLVQg+ZOuaAhtFIua7ZlA/h5ZaAxD2TSF7oQWiM6ZdGp5MI0Baf83+bYKygaQDyg/cc0nWSEBw1q10pgC/lYMo0/YgCnwpxkBV1JALmxzJvLqOoBtiQvwvtMa5s40S6mzQr45z0VcDsZoA1WI9bn07VZNUR3GSUQW1j0jDdJhjhU8aM0DQdb5obaAadumRsqT66Qw9QFREibpzuRI5cK1ar4iknydZLCfR6RaoUTNdkLpNrYxpoCBsir5tsTpzGR0vWCQCqNXLWWAq7OY7xBplCo2EHdZtSRzSxQjHNQPGigFhaXuBbWyN7ohtRtTnWQWzTRNXdCaiZk1jTMaVnYEHhSctbJAcpUvjIksdXjx5BGHtqarSSciHVKGrmiWZ9ehkbr0DntaD3qjl5OYY0T+HiyHblSeCN22qBjxb5auKnBf5aEqBlgR+kEiSMWrgIGpGdmPCDKUyZJHhwYsUSOmbalK5C0AljBoItnKADAxMdJzAYwAnP5oMEUaKJYsSwFAttLS2T5Z9ao0BLij5Yr1YdOw3ayNp1KEkntKRL2+kW9UAynV58kEafIUwMNYyp4d2GWiOMYmr0hvbGm0BjokjbkpttzPYbh80nHDMLS0jLVmkza8R8m0aqUTP1IfbtymbKzsHTfVjYTfSv3lF3rGs+EzJMvrYKvDos5swJWXn3LEhjgmF14QCRMFbPMXsGjLz/BxjDvurNFXudrsSQ19X6tKkFC3xBXiJukhP2HtuZsW0yuBUqZcG1gWVD0GwuJDC8uBqwp8OfNO7swwo2zycuEjTKpU6L9mblNbh2Dhxm5W4Wmg8MHdlrJ47MyNDWWXdk6KeaiJUMSJVOkimTWr4iGlWqmXsMW+bdtD4hzt4gih+Iq+uLh4t/sifGWpxknFSpIO3bpPFBlKzDJ6c2fKor9rTwhRwxJOaVcBg6hCQG6JGR0bHKjYAgqVAg6SAgx9jw8ehH6HAEx7Pz+HLKOU44Lqcj6XjIEQY4iiIMAqggepTsCP44ZSoUQDFXOg3LBP9DZgMCPLlRfH0DMvATMtpzm/Wr1vKWVLPdcw7U4jVze2+tyXI67vpWFHEXm5aK3l2JHYxg4LYeXSvER1dy67U0NpFiekbXBn5JSh2Upn6axlqPLW4q87xgOLG6l9Z6QuYLm8/7wHejJekSE5E5IPPFJdneFwR9o96u+jZ4eaXV1kiaiHolCpM/Ect+pfClPNFunisVNNDCAlpoYQETqKCGFhawgFYs1ihYgsByTuxayWkiuiUkEfwA5hBhDgHmYrYuQQsJMnhYgYc1JBEcz4v7L1t/7Zm24v/B3sRzz2YoQi+klCsSL5TKHbk3Hk4oKh9Pprc+XpqXDg76IzGRisx1pLSUlXKlfKnA4lvL77/T1YLQ94e09SM6j0SkIxfFt1Z+PnjUINQbjgECOAAMBP6iSCXyQ6zh5lytjhARXuae7IDQTtUkQPb/EIl8EqGkvEirMbvH5FdBvrR+I4EFB8lylTMxx+3hxNSsaFAxHhdg+YRCutoYTONjgyFqkYm8srhyEtlElgwKbOXvygWXGGY5YmYSDal5a/7BZ28e4YF9MdWAvMKB6UWhCQFA3ITswTlvTfmjqTVYRzlhxV3rA8Cfi9iAUfTfrAIo4nHEx1vjkJfPAdxo/uVyREFiTGa8nlXsFSfFVfF0tTJygCJYrF+PiRQ7RV+aXQzAua/OH//h/dR+ordCRAcItWIlW94fNvjfNkcdt9E88/1np1mWGDAn9Kb322tfLD6GUdMw9Whp8OrY7s+JgTOFK5/dpUSgIF8lkUuNschcix22wk2xUqXJkDUBWmHklasjns7eoF2nLt1iHxn+f4SNtsBZCx2y2Z+22G6rHc456YZTJlvroKVOu+WMA37wo2uOOOEf131vinV+8bNf/U3E4ckEEhUTWhYsWXFkx54DMy48uXHnzcNuXsIECxEqmq8eieLES5YgSYp0ebLlyFWhRKkymeq1aNSkTbM9Wg3Rb5DBRuowSmbYHa3Z5CzPBsaHYhjNBOVvYlKAXa2pxNQX9XOpnMbLlLmaJChB4ZM31bjdI8hud4acdcn6cTTHqygD/MP47DsKbNxA291g6vGXJ9th8B4GSJ/fKHi8zcgk6r6cGmuJK3GQugUBgytIQKsYFBQgVmxBEWjOxdW7I65iiQjBZWG1ctkdOVDg4RBUEgVWsaF0N2yFTofB0W4f27LsVlsb3T9GJktcW9KSoZ4Q7/yZtlUV2gUpSwxW6FlyQlWulmnQgN++5AXmX22gKjv9DlPH3lJ03f/tW7JNuhjf3T1ofLG4KA4t3hUZemLDoJdVkkmY6BM8fJuBAdKfygzktKDrFkLPFYUEkmhQbWhCwamwT3zwxDnVrKqaXmjnti/jjS59XPJGlso1qolKEqrDAJ0HqxSnBWWgA0oeG5lMc9dzMjlmOGasbUwVBVNWlxhiIKcrhyrYa8P0AvPDKRedPuWB7d8pIln/zxp5MuZSyns+7Jq4r17UaozxRz/qRhy5Q7dVMA1m+b6FMNqQmT2bnIBwXKRQDUjqNcr0YIpnAc4jNPZvJKlA45AXWtEOdXR7ObTZeWHHvbPzB/Lu+WQoVDESUkxS8qDFklN+apnNLZjjIinbd8jtFqXoNqNuaXfURsKkXoIxE9CwX43O1VkZme16a8TqOxsKCshC55g/M/cU1DGpQLzA9WZ892hyWkIV+cD1SQNDSqltGuJGkjo5JQ0GpB/ZKtWBNCxi49Bnqan1BdVWhjqULt7zGwePYWMnsdS1jIxidaQW5QiS0tEI7dmA4C4XnoheQLIuoOirnq0YovQQT3+y1nv0gZVmv8IwKBB8gr70KwvsjRL5SmXGbDwjOWcGSlKTkLhriepz4wpGMoTZoWcxOXSoyX1QTZQLB5b1poGkvK5vjmJpZGrEOSeHWvYjYh65PNnnn2PnuRasIqPyPoGaQKAuCNAQRGgKEpiCDC0hBTdCGtpCBjpCdlsfMh4zMlVsHHpBSfJ98Uhj5aDKymrL39rDlV7L8HVkYYSF6DcOuOUSH1yDJDaxSJcYcYgRSoy4xIhHjPjESECMhMRIj1hqBMy7L4yzA+sFKsnyaoJVsumjORyawKLGpA7S18kUQA+j60icljA/fpxuJIAZe3CyNn48A+txOsiyrnX8Jx2qGVlp3MgUA77z3xpjBHZxbDhBEozGLG2K6gUA4Lgo05lpZcCvkwSYR28QUeIQv4cKzlHeny+4qBEiKfuaCpfIgqy/RDnECefi6V9LfzpN50CEPzWLcGFy7ULJ2p13ffYKRJW1V1jyC63cOCtyyDzfn6VRAubTolvPOoKSNMSU7teJgz9aYgr5vT+XbNIyciBPNtUtvIM5Ijl6UemGWJPeq4fFj12lppEYGqHM2ERfLhwN62HhK6sZiwLPTFm6cdoIc+xewewcTd1oQKILaFLWw5jEZI+ibNU4pdwVwTVRygtriUFVX4GNIBpKm+QMUZmfrlh5azOHUrvAtnEqA3cI2icmt6Sf7ZMvMS/W+B91sDOlauGUa1VrtzJsLMd0eXnK9DTzK7d8Ahw1PWx3yvbcP9JRDjGjlJJoXKPfNfvqMa9lnmj5vWXd3WPum91d7wnGrfdyH8BVtJt5BNeRrAUd7SamRQ3J1MOSEx+cbFSd1MjyRyOVmVkAX1Vp7EUp00by75Fzo+7gWp7Z94ieK+PAMJi9+LxMG+s0m6yyhYdtWL2XRvtGk5ZNVo7ykBRLkEejcvFbLfxcnSp6ksHGvOo/I4Pkwpyz+tqoLW/wdCBUO4IS3eSUkllvMK/DfMpkvUUL3A/knUDg/UFEyAdB4aMXeCCfhBwJKg4ikEqBsqvwAEBaINVQIKoZTeBaENVNBIjrQdQwmsCNoLTJMGcEzSaillEEbg2I2jSQze0BUccoAncGJF3sOB3dJqae0QTuBUkfGOB+EA0aTeDBoKtDcA/x4yhDVTvnJY/hME5Jh9s+jji1PuLZE5JGKsIoRTR6PxKoeUyYwGPDBBkH8RuPr73RBEU0UVEy6TU8kSeHiTwlTOSpYSJPqwFNV0QzFCUzMTyJ3wqT+O0wid8Jk/jdGtB7iuh9RSc/wB2aG933nSc63ucZl/G023FHl5qa1PVOueMu5/7w2Gv2PzIAoXLmAOA2APQL4J4FDhsBwzsA9y+wO+C5EwDAmp3FcH+cZhuVxequ6RTDc0hG4+xH81qm2JTRaRxWyhpZrsgvjqxO86ZBzacmfa7ZhD+Zc5o2Murm0yK5TQvFAdjwreli7CgsOENWQ1h519Bs5LSeK7kXpsjkiXc0RI6sNuC//PWzlGm+rKr9k6Y1m7Q9pooZFntWUesrSkk1VVPrqIt6qz4YtK1APRRUy5icbWNfdgvDsNxVDl0blnxl3qXdcnlSKFglu2hJW0k86Db2uJby+kwpYbGMjqpK+T6bptX6u/FdWG4FZSMsZY/r8fG2pxaf+qv99Vjrda153f8hdLrIXK3RmEzr9RJNPdo1rQLK8Ptj4fXuFVUGimTpL3Zroe5urCvXRqIVOo+Grge63lHzCNGC1rju2+0of1UcOC0qCxTNMFtI8HPnlHENwqGTmSXMWXGhjD+XAiIfBlVQhViVXjEk6CZtBtT4tf5vIoYb4PDPpRjmQeBJ1UO26cG1yewSoki4ewOftZMb+D5mEWgMCJssvkBxwAXj1ZOCJS21/3y7LrmrNJ8tYLsANb8SqUEiP8MMBo+Gn/26QccNBRr8VDtDhAtDK7pVJndqU/h61WTHvE74MGbBl3BlZUGC3f6Ty85DUR6pWSqYwKSL3IMxhql0CAdrkafPkRCu7ibBSQrlzfrKKm8O/Cb0AqmRrY52Dapu3BHs+TDSoQwYk8IE+5aEUsBMIVUG6OaCaKy3By3AaS+MyknQ8TjDJkINBcxNmJ0H1A6sc5Ki47TIlrjcE6XAIuV3KitIq2DzkQhBT4/Wb7oMW22GWfu5T4KdvpfqpRkpUVZA0gCfXjVci01MAkeUTHikx0rZlEhPZq4LrXvGKeMV4H0ILnUb2+074qxIlAsi5M4FnelvFb1XnKSSI/e+6rjOLlyN4RjZeeAqM08CnUF2qNZQdhW9SipmWZfc457gPJcfuBHBf57EQS0lTGArRQVnSHBADS1EPq2ijLR7BrH5wIIEdkFqcLfAnmyxa+UQhDrDX1roMqgCdDTTe9JoVXcGahnd6c6cIhKRAVmWEK5gQumlov7HlFEpwIY5jdGiTj0UoYK17WhjdgEUS0bSDw2zYardnUY0oBANu8Qa+aZPuDVL5L8OdCL35NwBZfNxqgkEh4keiOMlZ5tAmEvG+82AQQ5Fu6S/Yy2odPKC8sxOKVX4wa8GEBmyRMOBc1p6Muokid0lB0Vjallr0bdk6xfJK4rIrV/RdKmnElIPhri/46wt8bR/6uEBUowwjTEOtHXZ+QL0IVLm/ZYrmPXFzCcGubMDTaCJLB/eZ464QLL4zmFQ270/U6BDCydFQPtVRNjUsd7iO5hRqXH6kPEWbO1+PNa25KX/dT0gP1FvpB/Zptl0Q7NG33tIRVL97gbej3CEK0hGBoKDXOMFVpEzDMNIh0sMxo4KMpvjlqzpWbHZIw++2jacUD/GalyD6PYI6SiVSri0wUXZ/k/s1jhwloXbFjqnmIRxve1J+G9xu07Ulc41qpnm29MRC6RVrZMtPFwFvCSE6YM6j6rhkZPXiMOsmBL3+jvm6DhEAlY8kCjTOk8mPU6Us2zHvHa2945FjF53LQOIlsHmExGiNnnQHMfoB/HMcZJWvQ2JkmZ4GSUnCLMJ90z3CBQqoWjzReDUhHBYjA1JZ2MXst52V6yC7J4UEdtOX+qz2ifq/02kGtJxaTK3+h0HW7R4Iq79VZ/rAUfEM/SKe2R874CeMhRf7fy9Z81PuYJiFFnp7K370kt6xQdVJe1DU6bDqsGuBXVi1GNH92krkVolrNb4qAq9WEt87bHt8b1VnyJMOMmWJGboSo04loaq3NkcXdFtEH0LNKJsjirBPO1V/+XHQyV2KZwCHD/EmQ/ZfhD22kwYLa7yTyV3tQgl44MVc/uB8NnlbYyOyo3a31PazCtmUleV30B4EK6/xgAXoMMN3+H9vC7TGMKdC6gqtaHyfnW7CABM35n1N3tN5FQGvCGETXBxOeDXs9IcCT6sJbxuP5P8Hg0gWdGcr8dWmr5gGADdnCenF5qpi6vG89F1vcKqb055zaAAe8YMl3uikl/MJxek/pEZcE5aEVdtYUpI3KtMM0xjKTLOHM0WsVV2A9psEt9ztkaK+vM4hHmM79lVgAjviF955USNUHrPC81f5y8KiPFWUE4N6luJdY0YXRUikPHFvcDT2voqA8MhVGmY5tBC/5y8wiLVEcX1vXF7hhRmtP2S1U4cK8SEiLwtRHtVMWPGh3p2l94BTeHxk2iNDW72Vst7nMhqjtCg8cltfgUUwxtiwlkfZHw3H9/rbRzVRbY6/64LQUQkUYrAHtxhpUvl8dFKoPomk9KVr//pkYfk44fQ7S09QbsuS8UT+cYz1pL1MBG1Yo46yHJk/RXmh+1OllD64Ha1Qn9g5tYX3Gj/CpMYkqGG+HVFgR9svxQfmGNRZ4DElos4WzGXNq272aIR2nNKt9FjhHHwbwRBZ6cCMBY+ZjSNxG2OAdn8n0jRRHix7cxwxsRLYvRy6LnKRat7qeaJKm+FyC309VIwz8F66AoXZYT6U4tVaYbUjNtNJ/jh6+O8eJXKnpb377k0U5gUa/qGYd+WHt125SAK5gwBDN1G6vyXprF0xLXvUFB6E0MbidNQEiM0bhp8iDeGbtZlRoEldicMKXb3sV0RuzBscFqEqEwEs2IY3y7nEWq9IkVahmCfyPgyVuwB2sACsxukjyqOTRD3K7PrdBR3XQI07s84yMEqLfQDXkocay88UpZ3f4hwAQ9T2H0WJstZKv0eLzEPRA+cmVWDTl337Ywyf9zl7NsqsMc8d2ngqtNcEiEckPtQi/e5956NIlp4s6qhgOnu1+15EiBMFp77G4LDB7djHsSC+Cr8QFAzuon1iTXtrDJRq9I6s5+UYx2uGzeiUFc5pXmAwKoGLtvlqc3YkJzphdHVwMLlxjAUFNQGd6crqOXCvhdX4EFsnyuYxQ/cVDuNZyNvbf6iRdvkNjUTuhFSqFOsdjDMqkeDMelnxkRnxtQ023VySKMz3Ub/IuyTmQcnqNSlJnjxBJzcrWWNMxMzYXd+puPKyVx/5rikPfeRUCCFQyN1g/hWK581TNzW/dsTV4fSwO5dbF23mmE0Xs5ljY3/XcIXudvzxXGHkfjY7xJ9Gu4qXrpEvltVu9mr9Ixc4GRcGVVV/B66SN0SYSZUk4TgZ9djN4NkEGDFV2O5LGz/+Dl7jxcMF40WnzP5VB14kskLDTPaQcP/iYUd1zOCjTFCmu4aFCu6Ixtu54tXw5J/1THQd1vpiqcqSFP6yisK/a+DOuzYXxX9p4guyTFW2rSMk8TbwtjQobgQFT/HhPAzhdIc0suGpdpok02svgHYvhAS98cMUvyxg79p6a34Kfq5FS7W63ZFeya9waYTPaE/HASrWHz9pt1ZAkbNBNitOK8VOhhSZ4T1JPuNCFfjsFmZZIx0N525tEMWupMISHvbKnFk7JNyA2Tp6Bi8HrKTdfAoCbHEVlZFD5f0Yr51RHx7eSzxhtYoNb/5qPcioYs5nVCrKfCGNaHPMlVEGh6vGh3+Q6KfBsIiEuIGFskG0TNQz6BflMJcd54kcE1hWithdmlUBVh1pFmjBiENOT2DqcLFwghDTVtY6ZX7DTyJKy1qqowbKnvawHvcFNisfkKx+dhUPgau7FnqyGk8LYBCZPRyM7uS/A0WLFlYGXzyp+m26djtRyOVT27vw33swUcqW4SAD7icskUorOFGwL2npFgHJr3vFILC2n9eJJC7EILVPrIRdm7Yiv4qsCLDUALA23HVnRD6V90JwHtc0qAtxJc1AM8jQtcSEq3nOsWB0yR2CEI/fVyInAKApTGO4MxY4Lveeb3tL0N4GsInuud25EabtcHAW5aGyvBp8BoAY/Rpm+MsPXZCfNHl8jL0AgC+BGCh43l+l41ur7LnF493dS2am0O5WZDkQDiH/o8xxk/7PvsorkHY+j3Ar6RznVa/86Pven+csn0jjfy64FnzTP38bxTCJRtQBvRY9vLwTg5fdP8idiA+q3GkZuo4ForPP/O5/Phwi7vl+k7ln8vWg4WsYzfDU7krGOtCAGYbzk2PD7W6W7vFdzwLoR8AFYR6CFUAEBA+O/acqyJAnXoDgMZ2aJzjZwAWsI4rGF7VW0OQ2GfxIfEhkYDV/PS95ddeiPqmXcTFB+HBlAbCFCVZVVB+jr9oPOfOXYs6/Z0WurWilKZxqe17B+1n6EqaYRz0e/Z8MwyDDx4bdaB74dxu99Q0K0j1aQB4lzm95+pmW43vhtylF88qbzN//mhL8i2Zsr1gvdi2P247/e6xt+QtVZrHPhhOxML+3ONAG3gx+6NFCPLqZjaHEwJZjDzvL1QFmwWcT8wB8i2VA6Bsk5ctVTw7zZ/NW/6TY0GWPh7lF/Cjyx5FLJzf5yTld97+CQtg7qA5tp5vJoORP34u4HBYz1YJP0z7iRx9Ae2iHZ1+0neV7jGG6c61+0g/dE/naAiE3AZ3IOJ0CIkGXIGww7Di0X/c6aTiQuKQn7pB0m7lvClaYC2zSkS69HPkIMMy4U/0kka2H5vf5XAET44IhSyHg3lZ3xXVLnlMpPwvSgIhtwOdvDwwnmsdGMtuBkAxVzjzl/gxHvQwTpcnYFkOwNcALLfk1Fmbqc3rNbc2WlyrAZg6H9iaXEUwh13Rw5Zxhi/ehnHa/1ietnf6tLUNY7HZFpDbV9WSk/LRWq2v4i466Kp5zzmrgjZbVdBJ/34g/TXUIi3CGQWAmmS+Hzf2z20NVXXWKTkrTBwUq/lpCHwMgPKZuot2TJhX6B/id5noBncphAkIi6xBb4X9pFH+3qb2l+JWc9LZOLcz5+80000VEgiTEBZa/3VZu03yM4tHw2TUaojZm+b3dznfnoYMhEcBaJtcbethHzDR4/hb/SBNdzGfd2b8z82EaYew3f+rDX3OlCWLxeDXE39DegeEfWjrIbpegiDIeokUq+VGwJ2npFgDfll66BSHj2UgOvIZgiBdn0mxaogONpB+LV0fuunUW6xOYtKB76fv+R6FcUrtFJ+vEQrFAtgcPlqHkWuusgF71VUSq+OWj6tFkPNpyAirhTWzK19mwRZgReocFKtDqWWlPNPSUgqt50bFFydZYj1Hshwth2G+mkDZCFIi5tYaWC+Ut5Tmm32gtz3ZsNX/vWWIUvBSJpCL1taPNLY3AlCmf0SHH0misA6ARk6+L5UqvJ+x6hgA0tZzOvWdqo0T/BxTW9dX294KgMrwuoH4MVGyPsndi+b6E9WWOGUuJ3wJrSneW48GMzkIZwIgZxWu0RMfTWs2fL5B+mU+FKFrtLPZAjaL+9D7oQXcCUAJl5ar1XKaLz361fc6JwBp2/Vq4g31+fsrGd+lgkQy5k/RbCuCC+jn8EccjgBJbpRd33R3LHFlrUfOHH4qEb9XHPT4xeGFJ/g9GRgZC3t7Yai3LpXoTx9wYXsTXIRXxCmtKSHJWZFqhzcbuUpSJX4M25MAcIZyor82VVF7uGl+y2qTX9cF77fM1E+8pxAt2YDWchoZ+X1D0FgovrmHDe5L1mybZGIwDYFfPARiZTvSvmRMkLjkY/bKrt9EVWACDudj1j+PyTd3M3Lv+NVY/Elx2O8RBfMX6GBlOxboqU0lu2tgMBsKNQ6lE5MCtPT9q6mFr/yoxbNFFh41yuEtZIQB4ncVweGhaV5W7BFWCJmvvDUcfs/DVnZkkL8ud9BmU4XLVOqrYRvttIWvqlVlYY8k8fFlzfrQ7Gs0unwgXNOZnhlKmmh7Go30NqYa+vPcFJ6DUAhAmSpcpdENzArrlADcC4BEEJaTzg9HUasAgGYIvRA2A3Bkq6kjANDNQBcU+RXxqMInGWB2SlCRvHqKnxkffl94ZA9kB7mNljwnHagVIbhgXjTQksLCnemGLjTYWBOI7xLgSGmZ1k3a/69WzQ41uelYWKZW/2tf0M7JtNbWTfgmQ6YvNFqeKSgijT7kKIVdSWNLyl4ms5WVyfyyUKklBa/0QTKxxl4XK65P2fx/qodNlkE/nGW51VxARs/xK1N1ZLKtaoJ3ci1iZe9/PII28pz0ohtE7C0xDoplUKqXW6hKdaq4D9fTed3Z2bEuTqo1k4FwVND8BEV9bgrXHf4Gya/c/1TJEVywrtrwC1KuaojimqbNildExTuRemBNYmfL0uv6nc8fKC44B4PwDbQEEy2wTepd3n9POmfqygv4Orp3BbvGEyf5vRksssDnn8DCvXU1aTFfLLQyElmJRXoyNap6YzZlpxNZI6lOO2yVVbarGHZfRjKtlIuku63IQ6IFNruNK/pDKKxpW+CLDEOGIev8MnlYKK/L/rAYwZGpb8UWbQlJP+6tlJc+eLZ9L3gS9ENVSrL3jdUEYuF8dMYfVCWCC0JJfzJWkGh8IBG75+hCXFG/55544qnDjNyzNn+ptr4xwQ831gUTrW8g/iDO/819zrEgVDLUUIMGc7f7/JbwLLXqOztvOvS9Sj0r7Elfnerv/mMOR4BVUJtk1+9lfJcEiWTMl3awrQjB8iernxSGvH5x+Ml47Oq4V87s7jCykz3S2Uns+OfCWZkeO2PEDxiYz2x2eSZRvYPbk6yEEMYg5JW6SPKLsqJzXe3fM8r3zaGOdG2mqzaAQBiFEMh+o9SPlRXu624vYBT/mEPd6QanD37T0zu3tWV4sNlGxmyBYK++zdcxNtSrQlyLX2d3Byq9duYREkI3hGrd7xZabzR4nb5MXZfsDtgKgFDLKhdZg8KuaJSO2wGwBnCq1jssgmpYBK3P7jTHrspHHQQX4MlwS22qQ04/kWHzYzotzxwIn6d2X0FQ2AjR3AAbYbcNSLEGlj+BXV9TaFPpTdLVX3P4WAqT1rQhCFLbJsXCSltdzpPJaQl7hnj1VyhMP7VlUp50ar5Jqtip2vm9ULjzBxHCw+r50Y5jLIBrT5Sf5ZWjPyCIxU+Sx9mA3fsQV2qfhJtPA7Zl/Z4jLICFL4LCOojm57MLkPb5UqyW5U/gkEgc1gajpQxPg6IyGEXpT4KsGeR1CMMQBiCMofQX9fAxhPaoNj9hGOy/kyhCdPITP5/9BACPNyiH2VzdkIq1ssUQWiAUr3vfLKOmXce2sAsnPiszQs6HX7GAN0WcdGQx+dR4kkvrk6VdEx49KM1bTsdsK/LKCNkbFHc5jpRCGLbfLpvXT2xOe2NTF8tyVRBb97HptV+Aeet/r1emQ9CdWPb4PlbNAmB79EWQXfshqF/G2uftAEjKXpUVfmbRrDt2VBoJmKzugNf2QVTz4ZiF4IKDduO3DmfU6p99w65SCgAbPlIifat46TD8CUINvL8b+sdHf13TqaWCq3+1WT9f3aHTZtZ8bm361+VRqTXxf4sk/7qdVLGDmiXZfBLqIPwHvgxjjmJjo7lgG6/OzR1tC+4rZ6o/YEvaDpjNO+KVd5gN107za492KQmEKOiSW3hSN9o7ZCs7Ws/FtOtuXgEhw6fXnYj1pUYYk1OvI2eWQ5iGUM+uGemsr8iaTA2O1tr5RmZw8nH3cVnEp4xlK5jq7tRMJl/CYbkF9OK3Vfgde9eZnY9ePKyYg1oRYB8mUOLG+wVC5Htu0AnB8I7b8kWP/ajyvCqAoViKX2CjXriDKM/FF589R4XOxUduYguRswDs6gW77ha167YiHz1ZEOiIxmId1XOCrbMQFEtDTCFe/CZBfLW4SUONL3iVwL87KMFqIJyCMMv/w/gPACzCB+0bld4692/h20Ve+8kCJheJBVp9JZJKVmVmsCub6eusKeT433G2jqfWkMa1CC4YC1Rl/FRmp8Z8YNcdSvzY7u0W7eiCJwniyY3uebonWtgE8jQAegi9EC6HcAGEISB5vI3C6prPs7y+XEcT7fU2OzIdFS6974lgUIVvdbuGhrNmp7vB1LbS4dyGq4LWJ/zcP8pU75xcUVK68tTTKsU9N+2QlR686eIBg+bcgVsV/sRZvfG9Zq+nybFf4amqG+xsrOud8yr9b2otmYC5O9X5JX/63UfnrHHx234/tvuQUTu64QkCf3NjF6HfIw4wvoPYqPBIOrjGW1tHwXePGetXo2O1yTR2xjGTgT2NZkh82rMuCx8LowvPh0tOdeIscc0B5+9uW5Ee85uiBr3zQJDVDRVNJvNS6+ZVNS291n2psMpx9/87I7F4b2I2M7csaSqLb/xDRbx6eK+58uFV/jnJhOTb9t8n/gqDEPHsvnXvHHbY9aHnORATYgE5TTLCIfFMa2Jhj2BW2+5ZwZ5kororXhBsmY2ABtAvCPMu+lKl4i8apqixbo6q3LJKg3awXcwTDty/U+GTeKAl8mLkkVkO/ZLZoa5kMt4dnxO8UVeVGek89QOi+AM6S68mdU3GbYhSUHFfeaAhModpWkHpVk98qVL9vmBUo5rX86e6XLLEvV33enx0IfKRuJW81l7ffO/8PKnOVmdlZZujp7Ki0uNdbLP9bN2eb3RmWdbgdDboll2udG81i3DWTZ4ZvyhUV2+56W/A6bt/UCjfu2efrOzs6Uv7teSR/S8q/bkHNJpXllXKzp913HGa86lm6osoXbRnUYJp5N59HsPiXjaLzQmtsx685suF/UYyv/Br7tPWKfQrF3yh8oWOo9YO9nDjz9Ff+WoEw2ToQl95KaT4NAg1mF8sL3lBKnmhWAChCUKJIlBhd1x10Bf/dcUeVnF3QaiC8GMbdkKluvGWZTrDw1v8RRAaIBQUhm8S4R8tkZcvfBmHvYuzLQRKNPWpuFsgLIfwZQhJPp1oK7dMBreNlJ2GFIQCALq6o3bd4dCScL6453cKtXCj4rYrbCHSAkCqEqTiAheWFa5xqo6fjvKtvIQc+4DZRJg9mwX4BygWmqGjP5BiJqmwr2ZQVnZTaelNZbJlMs/RJk7RW9Qf5kaADkXQpBv7CqIPWRKftnpYn2/Z8XGy4cJjq8gq1RfQE0EfrPPWPBjZ9xK0Gafm1wQoI9DqnMaS+29NixqHB5oae3saDLfG3r7yRmm3J6Ivkk2u4v+sumVML75MM44OXB+N2mzRsBAiktJQfmQKzkXwgk5XAYenUrKXLsFuVwEoWIBVIsJbl3S6C3BkHEISwvHqy3W4A1wHnhzDAhA6yNwZdYHjMMoFoinAqfAcPPdjkhxEsSRLP4OifYAz+ci936rkmuDZuDkrUlCRYJ7Zf0pv4ALxlC1jqUT3xmmKjBmfksXzeXwOYVTO5BSWJxrrjZiTFe+tXef5yJJ0oNVcp5iqtb+zaqX9Leo+RmFSevwvhznlebdyTe+H5lSEn7iXpsb+bqtmKfn1S97Q77u0B1bAPZf2a19eOi9yN2Yp8pJLxN3mzRcKkILzW83T5ZdK5BKkIiZq/WdVVre6fNp008HOC5vNdxMgI8yl40tf1p1tdo5zuje8rW6rbD1cC+HDqPwBAD4DYJAo+YgmvP7KlkL6JQxwprqzllDwwRbBfFyu+CnlaVVrWiQHSHkRdIVrGi+BZH01Cj9MYU5uBNgekmKJTWeJ401YH0JhQnXddIqoGvtr7UPF+yoqjj5EoRWTZtfvlxZdO82QDWpE/AV8LIo6Ro8IUeF1Ggca5TlVo4cQhO3DoFwYkWhChA9xVWbkjEcorCWmmEau+ASij0CsGgp4xHZsVx2SwKIqxRcRHiI18NCOimK09q/9kPx04hkLYEdtN4IdB5btseTUDkjPllhq1XNLDCLP53218cW7ITMPvfnT/SLBMAQH2K/82Pg7gfX/Pu+3OHF2oP+vwezzhCXmr2JXrvRLhTVwcyVD4JnLmq4sHYiEt2W+XFGtRNfh9lgMwaXrcXw9ilc9OdjcnYAWwOq9HmSx+tySgg9OKYTxPcROxuuyb+763JLUQxGrKZpoaC+qoEkc9rATXRIzmnpTEr36juIRHzjNUm0oSJKqp7zgy1khYpkPhddDGEAbjtb0zBAAz7ICAKzoGhxtC7ckBBEOb0EcInzJqetwU6ln9UZe9MzQpdayE3A6Kt535eLzQviVNwDAALBBwbcHudR2ACbVMBlgouR8RMhuL90BJMucuoo7OkzAdfza1uBafv1nuF68AW5wrqMUc1J7Auanlc+/DSWGhghicJCgI7YSKJ7Hc6z8kOFhjGUo5L18RlAswSXSy4sX49Kn9zSbcfKCQCohyEcSpmcEezl8NI4uJCfr65fpF6Jxbm9g4lIvP8zvnSbz7qBVtQrwDk+gyDeNI2cm5l+lGwAnhB4f/f7ExUPfigynRAus25aQv4csOknl6tvMEvGlV5sXf7DESX9AWpRm3eblFMZg1NblHD7mw6iOYjZgdxRTmI9KX91lYeXNRFJ+KsC9bHO5Pf+bhi136HQ8c6Du0oEQRYW0GioUIjWaIEUGNVoyFKQ0xIGoatFpErNy0/cLvqEmSZVaHSYpmkx82DyfDGk0ZEAllJJS8HPHHCRJq0maJCPqa+YsnYqnJpsE9pkdHcNxPPYbQfCccutTs2f0t0/cFnCZLLte/29lKGbmNnGKH+fOIHgyDR2f0BbFvcOjrljNVKJ1Gz9XPCPpnT/sDZvrJesJAFRdIoRr047IvdnJVHx7Tq6AY+MnzrR0Wr40DXPnCnkcpFApkD4vLe4cGkrWsZY/LPmvtsIAD83ysncSRF1woGkoWx+OdD6LE3REESTj+ZZUuqe1uirUdkYpyo78UV6+/gXRfOvEYndNO4Kcr7AH6ObOfaqi9l4Cv3hvOXGG0OCPEUJXdI0Msd72AaWpNQ08Nw3hfAjdEBoAyANggNAD4V0AZPg9q9oZW3+7p1K3/YXWZtaTgDAF4Qx0HY4fVsnRpyYejfxnp459m3YHgkssSatRV12jsyXyOdbjnxz/WkjuVeJ71ZpMw7oq998V9Io1DwSCTZaOeFdL2jIcfkahlo5risi998iJx8PGfR7+iXz+eH9f/tiJ/MBAf+BYX79axes0Vm5Jp7c2NKQ3JzuzWfBm3vp9jCsXG27WLzabN+gRCJUQcsWniopuFB8T3zjnp8S8ks+D6CfNQ+Kn2mz2Fqfbnmuzu13iGjrndtIteD+XLh/RaKIGrSYcofQ6VJI31xqoaFSjC+w/QCA718a/SoRR4whnJgCVEBZAeBRCt/RDaYMEaAEohM/PmHl5RuEt2z9J6HUJo1FXndAZjAmdrlqpJwpfxahhluu0K7SaKa1uudZdXgtpgUz+grx8C2xXxXACewu2PsXwAnNB9/7G34vkhREeZudHYmNiPuZHnd7R4tsqnSrPKIkxPKcqNhbh25Uyn1MVH3GgWdSRGBFw+FglP2qMsQHbFIvyK/EbKgMBiyXAvFSU+5cQxcWEtFhYPH8/91jTzX8Fda+js9sOtiy5q9/5/uVSwTQMlnyBymD+rW6xA6D635ViJ/uO++xfbi9P2FBIvm3j8DAtn2DZK+lZ2vm78AfTrtRdjt0fw/xnkSyChSCBadY7t7MeUkU/eCr6wsPRN9qjn1ww6YvH/Bxi7FFzcF7NwS1qDtyQHH7HX2C1UaQkmB1KGmHUKznoadajisDucqKcKCc8QSUnwZsBNysz7lJmXFBmBLwLsIE8O2E4OsaCKvrBqegL10ffWBj9ZP2kL076GDHmqxh2qBg2qhikyDz/HV9A9IPs6Av+ir7izKQ37NzVcmKQC4ISIFaVx0KVx26VxxaV71gK/ksOP0qFReWj5aPlo36R4EdbNzwunnQ+gyQfdFEyGkBVwzbXu6d3/kugfQl/7Q8q+Z7/CoKvq17+9qKbnxyieO2vshTKJn2TReF3Y+K9e1Tmrr9g1X8L80oWHu0VSTv/e/dgYNKA55MGct8WFQ9U7SRmCS1Zr3Fytp+BNmE5S5526VW8u8xavVNEpBje4Bi/sIkZSfVFbOLNfVKaqRMKi/ud79y71yHUX/h3bCL3mZuuA7xsPOHdKJLvAtAB9WxCodbHytaz3smytZ+LZaLgxwDpBOEqIC9gFqZdJlBF8JfWNGxx00RV35WuXFTrY2XXyVJr7HY5CH4MaReUC9DcMdXsWQU19sKhS/GuFTrVglkFwb3QHwzYhLaOyWVS1J6b8t0As2f3ILUvzCQ+vWp9KMQNy8oVau1Vdl0ruub+KgfBvZDW9pE/mVl07gP0QH/Pbu3XopNd4waVto6ddyjklBhTs9UqzE+uCvbUE3Outgj/eLgyB9g3WvcC9lMHcGeaRQKWmKqEZH8OxW3s6337Oenf1FEiU1afXaAvi7MVjTlWm0qKBVmYbRQazGui//dXBOwHjpNg7qyiQ1vcIu+SAfzt7zb50CYqDoEOEMd3kFZaWUSushs2gaZ746KBWkxnabvYvAj0fO3z12D3GXxG8Ls5ITiAUKGWOQvCSiwBpOfIeaWFmc8D3Ve1O5tO12wd01l0cA5Wzq41fKbxzITgIXe3m9FDfipTjMAcwC3e2LY9tHsufR1N03a54RGIXPQJanI7gIQGYP8Es2iP02z7DkAPIZvt2Es+U/iRgK8OBS8NADHCJohoOoCCigOQqSGlrRYRvoD7pnaHwZC5dJq2qw0PIVrXwpuntkFxrrSoZ0r7WNerWjVlQkX/SrDzDV/lmMnBU4nM4gh3m2c0W2mR8wBnAKbDXuDa7dZkdDiVOGtxT1ZiowDIc0TYkyPhYxGvkLIrzQsZH6XQykSayK3maCMURq5KN2bOwZLF+dFjEIUYEzzcwpdWPUdqkSlth/QIw+gQVrkZu9LThoxmR0ulXQzRItHTiF2sSaqaVUVpi/A9CCCP+orY+a4Xu4BAgZPTZoK0plxgW8OegwajTJaqntPtlDIqcGBHciWRtOqwpwrgrf2ItzoDuERfCVEFBgpbY8ku8IDrVvJC9GYhEOLUq+jmwmdqLcc0887hQUqGFhrPLQnJLr2RDRN4aMMcmWZsbgLbzaaLQLFTbDdqMKD7h2t0yS2Pzxzi+M6lcb8uBNNRwmyAxAZygmh73+wBn/A7NutaPanpbj689NGzUpp7WpR2veFMCSh1Sq1GDUXojBJcmG2aosHDfBkZgJiwRE1PZTYxfZPaHTRRi5iXkXeuQM86GAcYIOJrhqBSQEs7Hu3cjJm6HuB8OqgRuN3PzBOhI5HFzto69CI2++JBH+8iOtzQCeJgu7vapIcgo3MkgzqYaORpC3GIc2fxd30kgBoqe+bMBlatvEu1m2iS+Bq65qR2ljNOcSdsyfYZrEFpKSuWcNRCYasuuF9vAH2EsT9nKbvU8Bva0MQbHNhd+UsJ9TKtmuLM3HE3MANf6VjRoEhA0cKaifCZgCSG3IG8Dm4+R58tUS+3SOeVyBr+tVKLB8top7kmDKastExIVmfWZpkzGmGoenpNPqihwUi1Emxw+b/6xKtBAAQsiMZ9+PAcl3osZ5eb83Pp5YVry6QqwRWGsKE6D72RKs/iqZnQ0QO+zGnTm03qzlqtUERqZVR4enoqPq1egZPUOol9n3xEErc+fDgdgA8/+PD96+en8+H96T22sBl6rhe6tGBXG6FuP79ItSNFCA2VitBI1bjpzBjiUw1mbTPxhEOtDgZnKKvIkRRfeXZ3x4sS1wPmSHTVGR/TmQbYCKcmkHX009M5vHm6b2v+GCM3GAZzK76NZ1fSZgxUKmwApHAE9h3y0AELStSAC5Cb7B7f323GwwG6cDE3N6Baz/75k4cGRNiCH4WHCYDuJW270M5+lK8Ii5zfLnu0IdPOUrlJ7zY4sttx/x5+i7K0LM728f3jw3Bg1+GiE0GC8/l+OCELwLPN2hQD4NyuC7iROxuEoHDcMAxPMyU2QTpLRw1XsaFoiAg4O6NJBLZP8K3iAXqJU2HO4dqWUwqo4DE706cp6QibbpU+C3I0YafU++CqVfX3hCGUbzcQpO3GrHKdxHN1E/ieM7mxcHotwuVRXrxwkrEBQ/C+YgA2rIjRBWT0+Xn08sJrEt1COHrWW+rxlVX5uvtFJF5USkA5X85NF9Cju7MK0VV6Q1vW2oO3ZI8ZdUES4L3KqtIG9onEy+1e7lo5XKwYqRDjvnWzbgP91+aq9bX73h5oOP5biNhfLCQ0+/d0T2BwePbcfXnh1QkuiJbFZBERJDl4WU0oEUNSn1KaJTNcuQ4gQezZWYo7Z+1q868WaU3z0jWDLuYolkzLa70eY8KmuHL1cce/OH0mpNs6yN1jPofp3B+dm2XKeb29UY5XvFd9fcVnQx0ol7CUWfKbTbxJKUBP9Hi3XsTTcT+Ag27ohnm7uCFZz2mu2TJQ9steu4USioFD/ChTShzfvRtPJdH50t1wrDM75flxtXDsUOVir1RlImxEJF+AhXWmiXIZmzGWKlAWhxCqa44kFHC5LX4yErwXIjjt7koT+s6D6L75/NpAUPQUO4KDAdBDSA8OlMdhODtq5PsD/2oSmlgyai8Cqaai/snLo12FKgSgW1lPiay4YpM72lHijxPtrHfWGYNRJrKLWZ7mTa02uY0lWr+DLQZpTTHDjEYs2lDjFhmUorWrhcchR4C+8nXf2F6gGHGXOdUottKqAPkVbhYPr8+dCxfAq23M9OP8zQXp/Q8987zmYB01KZD7Gm77TLSLeOmBsF2xvXfdC8KYW84OyCpCHruw4O/9vBJF119G+E7kOHs3pu+0sesz5J9eFBwfUa0kpRlmKrsOTcllIvt0QtbF016o2+kXxYThYqMQTLuZ3Ojj4VB7WetKsfv4NJ5hG7dfVrry3uUCXH56+fEPvvv5w9vXD8fd3XoRTUfDYHOwUSnpCiwL0/nHu56Acs1i7q9gKbmVppyTBSnMs+GkQKVngON2PN4feLPYqbAZc7hm15vzc1Ngfh0L7PQli+42fX+F4j5UbSQ30kMTRso+RNF1QzwGFQn0vd1Gz3LI3RbZ2RqVSl+3xdAgir20qNUaEzJae2OnOdzuuuD/us4YbearUR6gvYmisDSU8l7WpWPJvA1cvrx5fdxvb5dJNA19q12vlvRLIT220AEvJ9U+RwSWHnc7T/bSkiqt5Lg1qv4bt48mTg/8PxR/OQBNaDwZhn7dqdttU1ko56eX8D8q/4nI4CPGdJmSbQARYEyQ7Nl8ggOIMOYYSDnSWDDDS/YRpdayh1LqHLXUT3d94HY1Z37kz0ZDeHA9RsuuUlxu+C0AwaAx0hLpxhEe4Xtwj3nG8Pi0DsplIIiC6ajvsDzZYnyRdrN+H9Au95fnSlBx5O7LzrxRKmqFE7iDxe7WRIjaEnGe7Y4JAmPbyXtD1mgc2ABHcMvSnMJswCNxFOwcj5zPicbbFPfUVzvdmJATbbOcDRK/5RyKvhO4sYUKs77fe4awYkhk9YEOHCxzZvmWU4/Y0dszZ/guJpJ7iuvxbjQX7DuQYZ5tREr8k74TRbEzcTN2zYkt4u1HTObhgBMUkTxGmGUVDkspPwh8ynzXSx2ZmyNUSZhAUt1fHQQG/gQgkA9IXqjR6HHDNpXMBZ7KRCNilWefOQWX/nMtxjcrmONqh91yPh6ajTO11lWxcQbQ9mDYJFGCMQXZ767aImp4OOtw1V8ROsJrUXiea62Ud58e+PZRD8U9kjyw3npQ+m375FlwqnDlA31+Dw1eHlT7B2JZ3UR9SMSuZn0gXTnCPACk4VNiO7JRjTUWTtUcVqOYSpq2tT3LOgB6CB4o6/s3b6V2So3XKH6CjjY8e84Wf+S2dJg/FWVzsjSnEOhK0Dj7vlZXnh0/9qoXh4UdyhGSjWhXewH/IrvP8e8rHDc8fyLXdaVtm1KKg14vhEovIfaPbge4u8n6WUaJlUbswgrwLYnIcc0RMtM+4vIrynaBRs1WCZ6HwS6ZC5tDreEXxa5tr68Eq9pbBZCfZN6eCQGMlyBMU/E1FR7i3jSgUiyUfAOrEz6QSOYwPwCQmPS4kwir6Phy/Jk/HfbD2Q7Kepn4+Xlm132VKRjiuQMBnZYEFj5vWiC4rkn7+4xXAmRi/EqDbLFa/HJ5vO10WvXqZ5INvIDPTx5ppXn4lmNpA7RERnL/duaauhDgbMyff+FHbDmWaOea83P95YX7CrvaHZpLYnLJqLGfCci2XqFa8xBy5VOfPtnvg3TEr3/Afvqj73/n8/un88OR360WB+dIGXUOlp5bTQGgwLUR0qjbYlMiy5mwJ8y3frofdK4iAGEC001AtvbbJAtRVuQiyjIfYwy30RZ2nJFKFjGDLHxkLOz7PM1B7BJcbzWqacWL5MiDvemOLy6FPXFOPj1VDZWDE5mdkWsuZ6tGNj4JcirN9VmOpes4nlI0L9BLqv0+HaDPlsU9zBk2pOv1APViTyFBOeh2sG3B9TH6G18BZUBPY5obI4Et/px1ACRhe0ZIB4I7DYLT0+riIAzsY7khkXKro+D1+SqLbp27E1+H1FeCggFxE9QewXIBFd8SRC8eCLCg41TerXLQDzcHEt3gE8TU0hJAOTQOmlR7dzDIxk/xxPOuacDtLrvynJuvkkkgCtc3b4jKzvTDY3c5HBB+WBAfQICAb63cjOvSvXj65j6OSoYkaWfdTgPBW+9CB39UMIToYgi3SAiQ7uZogIDd3Xa9GA/oMkkVngeFoGkkS2GTRFYomJCBbBsrs17NYhVvL+LpaBD6dqdZrxi5iA3pti2oXrInqBwyIkO49V1YTJ65bGmRK4cdHP7kYXvrHJw9u1of85o+F015mQgaliCn5rOzcRxYjP7pTttleYYw+A97mpyGFYGUBTHyAuhN2BebsRsD7bXu1LvtVjrUzEXA7HVIbcZZ/f8ogC9LT45on9aItjcvE+fnvGXZH5H4IyAIe/glCn2KaAWkuN7f0+lf+/HkTwamgY4LAabnNSEgEqMJWsOGRUNKdZEO6m4VpL8ZDo2J/A1AFWX2HJP2nvzvYpESNWu5aiVtj3k8a1MEVe52p+wZja/vzW6N47w9i9Pf1n6e0ZEpOCKh1FS+hztiTktlfLy1jLIBu4qGyKpSki7mqw9DTjPn7bh8eLzVqtdrt4HVaXXkd71lbzGbtMN2QLs3ZrWMAo7d61t04i2l2CK57lNrT/gOA3yI7ln3+szd1tJF0pWdNcz/lQXQR2cUCtVVx9LkJJJjRMo57SOl3JBT3uX15AyiqqxOY1xXFDeNLx8eCe/g+yU7soEuma68IRYHXH9z/fWvfoEvsDcM/MALPF/10u9Kf3Vaj52OkVbLhKc9t9ZlGiq+lTEufZpX2eqhoUCpSp7eNS8ej0ly/HB8nxyS/cDrpiHD41eInk3C/Bk5vFeXOK0reXZcI0MXeIXcgME2nzOSPOY6IUH6tQjZUz7ImeEZBwAhfviAt22RwXtqhXEOpQnTsav3KPHG4yPweH28vH+L9/FeNB32PEpZzi5o31zfR6SSokzIcioZzYEvfIQjhacR+Qir5ToWNNL2b53GhXFZ/HzN0nXAerDu99v1ks1Gfd/VO3q7XpVT0lO0tjh/h7G8sC7obpCsM0O6ZEuKJoHciv8QICUSpS6Qf01GowHivtEMC0DE5yaPHr25dlDGr7y12G/y/Hg6bpZJ1PMXuk4RGKZiDL9hOTBGou9+Yp3WTb2pgz4Mbo3nQYMhJSIg+OYssgFXMPsunlvLfVe3gp0aNjo8gT+6Xffv2psOOQZvU6oBVQNMd4o4rz1qmlu9N8UYY1R3xw3e3e94li027vFHlJ1csrNkWGw2SMQkdiqzgD4OaoJX+dF4zU1CSyt01Ffq2YPWb+p+EgLQ258OXv3t8Nc8/reSxF0D4NjmV18W8N72LdKi/+a7VbcNMQAJAwAE/8exdtYCb1Mg2XfX7XwG2AZsN12u7opjN3rZYyXqoCmKVoINcOFcRaet6Am23QNIb+MKzIZZVHlJN05mcq1ziKzJo/DYDaISJbzihaiREaMlY3iEjo3svOSLi3adIKm3bcl5XnAYM7gMO3wX5BS3HOWeI4fw3Ib3lkQeAhK8wbn20s4IzWlIZ9LnomlfVyW4LsJWYYDgto61Yk/c3lali23voASHxXliiZ8rEnIVLuqGkFxMXBcI2fel5bK4ZF/BqZCYxXzzpIulcixOFZ2rcedqdvPFhbKeTebRnv1bThNEP47Db8peVfQrs/9kbhKcHcITRpsU9nkpIhEMOccvR3nmOeccFZ5jwjKXfc4Izl6G3BUKkkNCSABxIvEkjgSSyGx/f7OOu1vzNsXDWCpR4Srt4mL/fW7Zc4v1SuTkjkgXBcZNSXgkzlmR8VKa8y5hWJjiML+EUDKB/YwXlQ/Ydp2xsSg7lezEMIhtxw9NNwUGPDP+bFlNF090FPNDRx5I8hakqdPA1keogV6BzrCksWOTu3wnUPY0KcohSpz4inthTCC3YvO44J1NWN6yl62Q6eMzes5ZxG+licpKugzDvf3NfU28aQTjF3nVnlUy0m7oc2XQDo4+wlJNZwd9OkQjwG3DCb4lYdwV+gjwzi4bPB4gqcWhDSoAn4MiRqIjgxMZMztO5OQ6VskjTxQ4xPWDIwpPvDRDDDXOcD26dBtJESpYiCiKcp10xFK1rFq/Iz2GojjGhugt87bXWIpRidZdyB9uBIU3mRS1oVosVtCZ6NKDk8zpVoHaojao5O01dHKQVhO1fAzGynQ4Ej0UvunB2nVIMkJrBy8oxHqMMmqlpHWlvP91ISEChQsWLU65Uqlq4DIgn8Y6rRtAKnFwvAddocTXPqXNyZ6k0Vmo20Z7/i/+Z/6F0J81n8n/oNnk1y+IW1/wIIYt49G5O7mtPNWr2WHY0cXouy/qdO5uONORW/WH2cutP8V/2n6dINAHmOrG7Q8KTb9DgOML5XnJx2d+flHCN0IQ/28GR6zmXM0XP834f2Yq6Obun779GrN5c+W5ux6OtXbL3h979I0YD+kfzVdV7j/k9oCdIwA=) format('woff2'); }
@@ -353,7 +357,7 @@ summary::after { content: ""; width: 9px; height: 9px; border: solid var(--fraco
 /* ------------------------------------------------------------------
    1. Utilidades
    ------------------------------------------------------------------ */
-const VERSAO = '1.1';
+const VERSAO = '1.2';
 const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 const limita = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -521,6 +525,9 @@ const PERFIL_MUVE = {
     { tom: 'roxo',     dmx: 104, certa: false },
     { tom: 'ciano',    dmx: 120, certa: false }
   ],
+  // Cores de duas: trocam na batida ("alterna") ou param no meio do disco ("metade").
+  // As prontas são vizinhas no disco: na troca não passa nenhuma outra cor pelo feixe.
+  extras: Array.from({ length: 8 }, (_, i) => ({ id: 'dupla-' + i, a: i, b: (i + 1) % 8, modo: 'alterna', dmx: 0 })),
   gobos: [
     { desenho: 'aberto', dmx: 4 },
     { desenho: '', dmx: 12, treme: [119, 127] },
@@ -567,7 +574,7 @@ const CHAVE = 'painel-do-muve';
 // Uma "luz" é o retrato completo do muve num momento. x e y nulos = fica onde está.
 const LUZ_INICIAL = {
   x: .5, y: .5, vel: 0, dim: 0, estrobo: 0,
-  cor: { modo: 'fixa', n: 0, tom: null, vel: 45 },
+  cor: { modo: 'fixa', n: 0, tom: null, extra: null, vel: 45 },
   gobo: { modo: 'fixo', n: 0, treme: 0, vel: 45 },
   prisma: { modo: 'desligado', vel: 35 },
   mov: { tipo: 'parado', tam: 50, preso: false, ciclo: 10, batidas: 4, defasagem: 0 }
@@ -585,7 +592,7 @@ function luzCompleta(l = {}) {
     x: l.x == null ? null : num(l.x, .5, 0, 1),
     y: l.y == null ? null : num(l.y, .5, 0, 1),
     vel: num(l.vel, p.vel, 0, 100), dim: num(l.dim, p.dim, 0, 100), estrobo: num(l.estrobo, 0, 0, 100),
-    cor: { modo: umDe(cor.modo, ['fixa', 'horario', 'anti'], 'fixa'), n: Math.round(num(cor.n, 0, 0, 7)), tom: TONS[cor.tom] ? cor.tom : null, vel: num(cor.vel, p.cor.vel, 0, 100) },
+    cor: { modo: umDe(cor.modo, ['fixa', 'horario', 'anti'], 'fixa'), n: Math.round(num(cor.n, 0, 0, 7)), tom: TONS[cor.tom] ? cor.tom : null, extra: texto(cor.extra, null), vel: num(cor.vel, p.cor.vel, 0, 100) },
     gobo: { modo: umDe(gobo.modo, ['fixo', 'horario', 'anti'], 'fixo'), n: Math.round(num(gobo.n, 0, 0, 7)), treme: num(gobo.treme, 0, 0, 100), vel: num(gobo.vel, p.gobo.vel, 0, 100) },
     prisma: { modo: umDe(prisma.modo, ['desligado', 'ligado', 'gira'], 'desligado'), vel: num(prisma.vel, p.prisma.vel, 0, 100) },
     mov: {
@@ -646,6 +653,10 @@ function arrumarDados(d) {
     for (const k in perfil.canal) perfil.canal[k] = Math.round(num(q.canal?.[k], perfil.canal[k], 0, 64));
     perfil.canais = Math.round(num(q.canais, 12, 1, 64));
     perfil.cores.forEach((c, i) => { const s = q.cores?.[i]; if (s && TONS[s.tom]) { c.tom = s.tom; c.certa = !!s.certa; } });
+    perfil.extras = lista(q.extras, e => {
+      const n = v => Math.round(num(v, 0, 0, 7));
+      return e && typeof e === 'object' && n(e.a) !== n(e.b) ? { id: texto(e.id, novoId()), a: n(e.a), b: n(e.b), modo: umDe(e.modo, ['alterna', 'metade'], 'alterna'), dmx: Math.round(num(e.dmx, 0, 0, 127)) } : null;
+    })?.slice(0, 40) || perfil.extras;
     perfil.gobos.forEach((g, i) => { const s = q.gobos?.[i]; if (!s) return; if (DESENHOS[s.desenho]) g.desenho = s.desenho; if (i && s.oculto) g.oculto = true; });
     for (const g of ['giraCor', 'giraGobo']) for (const s of ['horario', 'anti']) {
       const v = q[g]?.[s]?.rapidoNoInicio; if (typeof v === 'boolean') perfil[g][s].rapidoNoInicio = v;
@@ -716,6 +727,8 @@ const motor = {
   desvio: [], inicioMov: 0, fase: 0,
   bpm: dados.ajustes.bpm, batidas: 0,
   escuroAte: 0, resetAte: 0,
+  estroboCor: null,            // estrobo por cor: passa por cima da cena até ser desligado
+  corProva: null,              // cor sendo montada na janela Nova cor
   cru: null,                   // { id, valores } quando os canais estão sendo mexidos um a um
   cena: null, mexeu: false,    // cena ativa e se ela foi alterada na mão
   seq: null,                   // { id, passo, ordem, t0, b0 }
@@ -784,9 +797,10 @@ const pontoDe = i => {
 function brilhoAgora() {
   if (motor.flash || motor.estroboSeguro) return 1;
   if (motor.blackout || motor.t < motor.escuroAte) return 0;
+  if (motor.corProva || motor.estroboCor) return motor.geral / 100;
   return motor.dim / 100 * motor.geral / 100;
 }
-const estroboAgora = () => motor.estroboSeguro ? dados.ajustes.velEstrobo : motor.flash ? 0 : motor.luz.estrobo;
+const estroboAgora = () => motor.estroboSeguro ? dados.ajustes.velEstrobo : motor.flash || motor.corProva ? 0 : motor.estroboCor ? dados.ajustes.velEstrobo : motor.luz.estrobo;
 
 const naFaixa = ([a, b], k) => a + (b - a) * limita(k, 0, 1);
 const giro = (g, vel) => naFaixa(g.faixa, g.rapidoNoInicio ? 1 - vel / 100 : vel / 100);
@@ -805,7 +819,7 @@ function canaisDoMuve(a, i, apagado) {
   const e = apagado ? 0 : estroboAgora();
   poe(c.estrobo, e > 0 ? naFaixa(p.estrobo.faixa, e / 100) : p.estrobo.desligado);
 
-  poe(c.cor, l.cor.modo === 'fixa' ? p.cores[posicaoDaCor(p)].dmx : giro(p.giraCor[l.cor.modo], l.cor.vel));
+  poe(c.cor, dmxDaCor(p, corDeAgora()));
   const g = p.gobos[l.gobo.n];
   poe(c.gobo, l.gobo.modo !== 'fixo' ? giro(p.giraGobo[l.gobo.modo], l.gobo.vel)
     : l.gobo.treme > 0 && g.treme ? naFaixa(g.treme, l.gobo.treme / 100) : g.dmx);
@@ -817,14 +831,26 @@ function canaisDoMuve(a, i, apagado) {
 }
 
 // A cena pode pedir um tom ("azul"). Usa a posição que você marcou com ele no teste; senão, o número.
-function posicaoDaCor(perfil) {
-  const { n, tom } = motor.luz.cor;
+function posicaoDaCor(perfil, { n, tom } = corDeAgora()) {
   if (tom) { const i = perfil.cores.findIndex(c => c.tom === tom && c.certa); if (i >= 0) return i; }
   return n;
 }
+const corDeAgora = () => motor.corProva || motor.estroboCor || motor.luz.cor;
+const duplaDe = (perfil, cor) => cor.modo === 'fixa' && (cor.dupla || cor.extra && perfil.extras.find(e => e.id === cor.extra)) || null;
+const ladoDaDupla = d => Math.floor(motor.batidas) % 2 ? d.b : d.a;
+function dmxDaCor(perfil, cor) {
+  if (cor.modo !== 'fixa') return giro(perfil.giraCor[cor.modo], cor.vel);
+  const d = duplaDe(perfil, cor);
+  return d?.modo === 'metade' ? d.dmx : perfil.cores[d ? ladoDaDupla(d) : posicaoDaCor(perfil, cor)].dmx;
+}
+function meioTermo(a, b) {
+  const [x, y] = [a, b].map(c => parseInt(c.slice(1), 16));
+  return '#' + [16, 8, 0].map(s => ((x >> s & 255) + (y >> s & 255) >> 1).toString(16).padStart(2, '0')).join('');
+}
 function corAgora(t = motor.t) {
-  const p = muveModelo().perfil, { modo, vel } = motor.luz.cor;
-  if (modo === 'fixa') return TONS[p.cores[posicaoDaCor(p)].tom].hex;
+  const p = muveModelo().perfil, cor = corDeAgora(), { modo, vel } = cor, d = duplaDe(p, cor), hex = i => TONS[p.cores[i].tom].hex;
+  if (d) return d.modo === 'metade' ? meioTermo(hex(d.a), hex(d.b)) : hex(ladoDaDupla(d));
+  if (modo === 'fixa') return hex(posicaoDaCor(p, cor));
   const passo = Math.floor(t / 1000 * (.6 + vel / 14)) * (modo === 'anti' ? -1 : 1);
   return TONS[p.cores[((passo % 8) + 8) % 8].tom].hex;
 }
@@ -853,8 +879,10 @@ function montarUniverso(apagado = false) {
 
 /* ---- comandos ---- */
 
+const mesmaCor = (a, b) => !!a && !!b && igual([a.modo, a.n, a.tom, a.extra], [b.modo, b.n, b.tom, b.extra]);
+
 function escurecerSePrecisa(antes, nova) {
-  const mudou = !igual([antes.cor.modo, antes.cor.n, antes.cor.tom], [nova.cor.modo, nova.cor.n, nova.cor.tom])
+  const mudou = !mesmaCor(antes.cor, nova.cor)
     || !igual([antes.gobo.modo, antes.gobo.n], [nova.gobo.modo, nova.gobo.n]);
   if (mudou && dados.ajustes.noEscuro && motor.dim > 0 && nova.dim > 0) motor.escuroAte = agora() + ESCURO_NA_TROCA;
 }
@@ -887,6 +915,7 @@ function mexer(muda) {
   if (antes.x !== l.x || antes.y !== l.y) motor.transicao.x = motor.transicao.y = null;
   if (antes.dim !== l.dim) motor.transicao.dim = null;
   if (antes.mov.tipo !== l.mov.tipo || antes.mov.preso !== l.mov.preso) { motor.inicioMov = t; motor.fase = 0; }
+  if (!igual(antes.cor, l.cor) || antes.estrobo !== l.estrobo) motor.estroboCor = null;
   escurecerSePrecisa(antes, l);
   motor.macro = 'manual';
   motor.mexeu = true;
@@ -896,7 +925,7 @@ function mexer(muda) {
 function entrarNaCena(id, dur = dados.ajustes.troca, daSequencia = false) {
   const cena = cenaPorId(id);
   if (!cena) return false;
-  if (!daSequencia && motor.seq) pararSequencia();
+  if (!daSequencia) { motor.estroboCor = null; if (motor.seq) pararSequencia(); }
   aplicarLuz(cena.luz, dur);
   motor.cena = id;
   motor.mexeu = false;
@@ -904,11 +933,27 @@ function entrarNaCena(id, dur = dados.ajustes.troca, daSequencia = false) {
   return true;
 }
 
+// Estrobo numa cor só. O movimento e a sequência continuam por baixo; tocar de novo desliga e a luz volta ao que era.
+function alternarEstrobo(cor) {
+  const t = agora(), antes = corDeAgora();
+  avancar(t);
+  motor.estroboCor = cor && !mesmaCor(motor.estroboCor, cor) ? { ...cor } : null;
+  if (dados.ajustes.noEscuro && !mesmaCor(antes, corDeAgora())) motor.escuroAte = t + ESCURO_NA_TROCA;
+  motor.macro = 'manual';
+  pedirPintura();
+}
+// A luz que está saindo, com o estrobo por cor junto: é ela que vai pra cena gravada.
+function luzDeAgora() {
+  const l = copia(motor.luz);
+  return motor.estroboCor ? luzCompleta({ ...l, dim: 100, estrobo: dados.ajustes.velEstrobo, cor: { ...l.cor, ...motor.estroboCor } }) : l;
+}
+
 const emMs = ({ v, un }) => un === 's' ? v * 1000 : v * 60000 / motor.bpm;
 
 function tocarSequencia(id) {
   const s = dados.sequencias.find(x => x.id === id);
   if (!s || !s.passos.some(p => cenaPorId(p.cena))) return avisa('Esta sequência ainda não tem cena. Adicione uma pra tocar.');
+  motor.estroboCor = null;
   motor.seq = { id, passo: -1, ordem: ordemDe(s), t0: 0, b0: 0 };
   proximoPasso();
 }
@@ -1669,7 +1714,7 @@ function irPara(x, y, dur = dados.ajustes.troca) {
 
 function montarPalco() {
   const tela = h('canvas', { tabindex: '0', 'aria-label': 'Janela do palco. Arraste pra apontar o feixe, ou use as setas do teclado.' });
-  const recado = h('p.recado'), voltar = tecla('', { onclick: () => { motor.macro = 'manual'; pedirPintura(); } }, 'Voltar ao painel');
+  const recado = h('p.recado'), voltar = tecla('', { onclick: () => { if (motor.macro !== 'manual') motor.macro = 'manual'; else alternarEstrobo(null); pedirPintura(); } });
   const sobre = h('div.sobre', null, recado, voltar);
   aoPintar(() => {
     const m = motor, t = m.t < m.resetAte ? 'Resetando o muve…'
@@ -1677,10 +1722,12 @@ function montarPalco() {
       : m.macro !== 'manual' ? (m.macro === 'som' ? 'O muve está no modo som dele' : 'O muve está no programa automático dele')
       : m.cru ? 'Canais na mão, em Ajustes'
       : m.geral === 0 ? 'Geral em 0. Suba o fader pra luz sair.'
+      : m.estroboCor ? 'Estrobo: ' + nomeDaCor(m.estroboCor).toLowerCase()
       : m.luz.dim === 0 ? 'Luz apagada. Toque numa cena ou suba o brilho.' : '';
     recado.textContent = t;
     sobre.hidden = !t;
-    voltar.hidden = m.macro === 'manual' || m.blackout;
+    voltar.textContent = m.macro !== 'manual' ? 'Voltar ao painel' : 'Parar';
+    voltar.hidden = m.blackout || (m.macro === 'manual' && !(m.estroboCor && !m.cru && m.geral));
   });
   prepararPalco(tela);
 
@@ -1736,10 +1783,11 @@ let nGradiente = 0;
 function miniatura(luz) {
   const p = muveModelo().perfil, X = v => 60 + v * 46, Y = v => 24 - v * 15;
   const tom = luz.cor.tom && p.cores.find(c => c.tom === luz.cor.tom && c.certa) ? luz.cor.tom : p.cores[luz.cor.n].tom;
-  const arco = luz.cor.modo !== 'fixa', id = 'arco' + (++nGradiente), cor = arco ? `url(#${id})` : TONS[tom].hex;
+  const dupla = duplaDe(p, luz.cor), arco = luz.cor.modo !== 'fixa' || dupla, id = 'arco' + (++nGradiente), cor = arco ? `url(#${id})` : TONS[tom].hex;
   const s = svg('svg', { viewBox: '0 0 120 48', class: 'miniatura', 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid slice' });
   if (arco) s.append(svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 10, y1: 0, x2: 110, y2: 0 },
-    ...p.cores.slice(1).map((c, i) => svg('stop', { offset: i / 6, 'stop-color': TONS[c.tom].hex }))));
+    ...(dupla ? [dupla.a, dupla.b].map((n, i) => svg('stop', { offset: .46 + i * .08, 'stop-color': TONS[p.cores[n].tom].hex }))
+      : p.cores.slice(1).map((c, i) => svg('stop', { offset: i / 6, 'stop-color': TONS[c.tom].hex })))));
   const brilho = .55 + .45 * luz.dim / 100, g = svg('g', { fill: cor, opacity: brilho.toFixed(2) }), mov = luz.mov, a = mov.tam / 100;
   let px = 0, py = 0;
   if (mov.tipo !== 'parado') {
@@ -1781,7 +1829,7 @@ function telaCenas() {
 }
 
 function editarCena(cena) {
-  const nova = !cena, c = cena || { id: novoId(), nome: '', fita: 'creme', luz: copia(motor.luz) };
+  const nova = !cena, c = cena || { id: novoId(), nome: '', fita: 'creme', luz: luzDeAgora() };
   let luz = copia(c.luz), guardaPosicao = nova ? true : luz.x != null, cor = c.fita;
   const nome = h('input', { type: 'text', value: c.nome, maxlength: '40', placeholder: 'Nome da cena', enterkeyhint: 'done' });
   const amostra = h('div.amostra');
@@ -1811,7 +1859,7 @@ function editarCena(cena) {
     h('label.campo', null, h('span', null, 'Nome'), nome),
     h('div.campo', null, h('span', null, 'Cor da fita'), fitas), posicao,
     !nova && h('div.acoes.esquerda', null,
-      tecla('', { onclick: () => { luz = copia(motor.luz); guardaPosicao = posicao.getAttribute('aria-checked') === 'true'; redesenha(); avisa('Pronto. Toque em Salvar pra ficar com a luz de agora.'); } }, 'Usar a luz de agora'),
+      tecla('', { onclick: () => { luz = luzDeAgora(); guardaPosicao = posicao.getAttribute('aria-checked') === 'true'; redesenha(); avisa('Pronto. Toque em Salvar pra ficar com a luz de agora.'); } }, 'Usar a luz de agora'),
       tecla('', { onclick: () => { const n = { ...copia(c), id: novoId(), nome: texto(c.nome + ' 2', 'Cena') }; dados.cenas.splice(dados.cenas.indexOf(c) + 1, 0, n); salvar(); j.fechar(); abrirTela('cenas'); } }, 'Duplicar'),
       h('span.par', null, tecla('so-icone', { 'aria-label': 'Mover pra trás', onclick: () => mover(-1) }, icone('esquerda')), tecla('so-icone', { 'aria-label': 'Mover pra frente', onclick: () => mover(1) }, icone('direita'))),
       tecla('perigo', { onclick: () => { const em = usada(); confirmar('Apagar cena', `A cena "${c.nome}" vai ser apagada${em.length ? ` e sai da sequência ${em.join(' e ')}` : ''}.`, 'Apagar', () => {
@@ -1823,15 +1871,95 @@ function editarCena(cena) {
   if (nova) nome.focus();
 }
 
+/* ---- cores: as do disco e as de duas ---- */
+
+const corFixa = (n, extra = null) => ({ modo: 'fixa', n, tom: null, extra });
+function nomeDaCor(cor) {
+  const p = muveModelo().perfil, d = duplaDe(p, cor), nome = i => TONS[p.cores[i].tom].nome;
+  if (cor.modo !== 'fixa') return 'Todas as cores';
+  if (!d) return nome(posicaoDaCor(p, cor));
+  return d.modo === 'metade' ? `Metade ${nome(d.a).toLowerCase()}, metade ${nome(d.b).toLowerCase()}` : `${nome(d.a)} e ${nome(d.b).toLowerCase()}`;
+}
+function gelatina(cor, fundo, apertada, toca, certa = true) {
+  const nome = nomeDaCor(cor), b = tecla('gelatina', { 'aria-label': nome + (certa ? '' : ' (a confirmar)'), style: fundo, onclick: () => toca(cor) }, h('i'), h('span', null, nome, !certa && h('b', null, '?')));
+  aoPintar(() => b.setAttribute('aria-pressed', String(!!apertada(cor))));
+  return b;
+}
+function paletas(rotulo, apertada, toca) {
+  const p = muveModelo().perfil, hex = i => TONS[p.cores[i].tom].hex;
+  return {
+    cores: h('div.gelatinas', { role: 'group', 'aria-label': rotulo }, p.cores.map((c, i) => gelatina(corFixa(i), `--gel:${hex(i)}`, apertada, toca, c.certa))),
+    duplas: h('div.gelatinas.duplas', { role: 'group', 'aria-label': rotulo + ', duas cores' }, p.extras.map(e => {
+      const b = gelatina(corFixa(e.a, e.id), `--gel:linear-gradient(90deg,${hex(e.a)} 50%,${hex(e.b)} 50%);--tom:${hex(e.a)}`, apertada, toca);
+      aoSegurar(b, () => editarDupla(e));
+      return b;
+    }), tecla('gelatina.nova-cor', { onclick: () => editarDupla(null) }, icone('mais'), h('span', null, 'Nova cor')))
+  };
+}
+
+// Monta uma cor de duas, com o muve mostrando ao vivo.
+function editarDupla(antiga) {
+  const p = muveModelo().perfil, d = antiga ? { ...antiga } : { id: novoId(), a: 1, b: 5, modo: 'alterna', dmx: 0 };
+  const vizinhas = () => Math.abs(d.a - d.b) === 1, pontas = () => [p.cores[d.a].dmx, p.cores[d.b].dmx].sort((x, y) => x - y);
+  const naTela = [], repinta = () => naTela.forEach(f => f());
+  const prova = () => {
+    if (d.modo === 'metade' && !vizinhas()) d.modo = 'alterna';
+    const [i, f] = pontas();
+    if (d.dmx < i || d.dmx > f) d.dmx = i + f >> 1;
+    motor.corProva = { ...corFixa(d.a), dupla: d };
+    repinta(); pedirPintura();
+  };
+  const lado = (titulo, campo, outro) => h('div.campo', null, h('span', null, titulo), h('div.gelatinas', { role: 'group', 'aria-label': titulo }, p.cores.map((c, i) => {
+    const b = tecla('gelatina', { style: `--gel:${TONS[c.tom].hex}`, onclick: () => { if (d[outro] === i) d[outro] = d[campo]; d[campo] = i; d.dmx = -1; prova(); } }, h('i'), h('span', null, TONS[c.tom].nome));
+    naTela.push(() => b.setAttribute('aria-pressed', String(d[campo] === i)));
+    return b;
+  })));
+  const modo = (v, nome) => {
+    const b = tecla('', { onclick: () => { d.modo = v; prova(); } }, nome);
+    naTela.push(() => { b.setAttribute('aria-pressed', String(d.modo === v)); if (v === 'metade') b.disabled = !vizinhas(); });
+    return b;
+  };
+  const dica = h('p.ajuda'), faixa = h('input', { type: 'range', step: 1, 'aria-label': 'Posição do disco', oninput: () => { d.dmx = +faixa.value; prova(); } }), numero = h('output');
+  const ajuste = h('label.deslizante', null, h('span.linha', null, h('span', null, 'Posição do disco'), numero), faixa);
+  naTela.push(() => {
+    const [i, f] = pontas();
+    ajuste.hidden = d.modo !== 'metade';
+    faixa.min = i; faixa.max = f; faixa.value = d.dmx; faixa.style.setProperty('--k', limita((d.dmx - i) / (f - i || 1), 0, 1)); numero.textContent = d.dmx;
+    dica.textContent = d.modo === 'metade' ? 'O disco para entre as duas cores. O manual não diz se o seu muve faz isso: mexa na posição e olhe a luz. Se ela pular de uma cor pra outra, use Trocar na batida.'
+      : vizinhas() ? 'As duas trocam a cada batida. Metade e metade também dá pra tentar, porque elas são vizinhas no disco.' : 'As duas trocam a cada batida. Metade e metade só existe entre cores vizinhas no disco.';
+  });
+  const fecha = () => { salvar(); j.fechar(); abrirTela(telaAtual); };
+  const j = janela(antiga ? 'Editar cor' : 'Nova cor', [h('p', null, 'O muve mostra a cor enquanto você escolhe.'), lado('Cor 1', 'a', 'b'), lado('Cor 2', 'b', 'a'),
+    h('div.escolha', { role: 'group', 'aria-label': 'Como juntar' }, modo('alterna', 'Trocar na batida'), modo('metade', 'Metade e metade')), dica, ajuste,
+    h('div.acoes', null, antiga && tecla('perigo', { onclick: () => { muves().forEach(m => { m.perfil.extras = m.perfil.extras.filter(e => e.id !== d.id); }); if (motor.estroboCor?.extra === d.id) motor.estroboCor = null; fecha(); } }, 'Apagar'),
+      tecla('principal', { onclick: () => {
+        muves().forEach(m => { const l = m.perfil.extras, i = l.findIndex(e => e.id === d.id); if (i >= 0) l[i] = { ...d }; else l.push({ ...d }); });
+        fecha();
+      } }, 'Salvar'))], { aoFechar: () => { motor.corProva = null; } });
+  prova();
+}
+
+/* ---- tela: estrobo ---- */
+
+function telaEstrobo() {
+  const ligada = c => mesmaCor(motor.estroboCor, c), { cores, duplas } = paletas('Estrobo', ligada, alternarEstrobo);
+  const todas = { ...corFixa(0), modo: 'horario', vel: 70 }, p = muveModelo().perfil;
+  duplas.prepend(gelatina(todas, `--gel:linear-gradient(90deg,${p.cores.slice(1).map(c => TONS[c.tom].hex).join(',')});--tom:var(--texto)`, ligada, alternarEstrobo));
+  const parar = tecla('grande', { onclick: () => alternarEstrobo(null) }, 'Parar');
+  aoPintar(() => { parar.disabled = !motor.estroboCor; });
+  return [
+    h('div.linha-giro', null, deslizante({ rotulo: 'Velocidade do estrobo', min: 1, ler: () => dados.ajustes.velEstrobo, gravar: v => { dados.ajustes.velEstrobo = v; salvar(); } }), parar),
+    h('section.grupo', null, h('h2', null, 'Estrobo por cor'), h('p.ajuda', null, 'Toque pra ligar e toque de novo pra desligar. O movimento continua, e a luz volta ao que era.'), cores),
+    h('section.grupo', null, h('h2', null, 'Mais cores'), h('p.ajuda', null, 'As de duas trocam na batida. Segure uma pra mudar ou apagar.'), duplas),
+    h('div.acoes.esquerda', null, tecla('com-icone', { onclick: () => editarCena(null) }, icone('gravar'), 'Gravar cena'))
+  ];
+}
+
 /* ---- tela: luz ---- */
 
 function telaLuz() {
-  const p = muveModelo().perfil;
-  const cores = h('div.gelatinas', { role: 'group', 'aria-label': 'Cor' }, p.cores.map((c, i) => {
-    const t = TONS[c.tom], b = tecla('gelatina', { 'aria-label': t.nome + (c.certa ? '' : ' (a confirmar)'), style: `--gel:${t.hex}`, onclick: () => mexer(l => { l.cor = { ...l.cor, modo: 'fixa', n: i, tom: null }; }) }, h('i'), h('span', null, t.nome, !c.certa && h('b', null, '?')));
-    aoPintar(() => b.setAttribute('aria-pressed', String(motor.luz.cor.modo === 'fixa' && posicaoDaCor(p) === i)));
-    return b;
-  }));
+  const p = muveModelo().perfil, cor = () => motor.luz.cor;
+  const { cores, duplas } = paletas('Cor', c => cor().modo === 'fixa' && (c.extra ? cor().extra === c.extra : !duplaDe(p, cor()) && posicaoDaCor(p, cor()) === c.n), c => mexer(l => { l.cor = { ...l.cor, ...c }; }));
   const gobos = h('div.discos', { role: 'group', 'aria-label': 'Gobo' }, p.gobos.map((g, i) => {
     if (g.oculto) return null;
     const nome = g.desenho ? DESENHOS[g.desenho].nome : 'Gobo ' + i;
@@ -1853,6 +1981,7 @@ function telaLuz() {
       deslizante({ rotulo: 'Dimmer', ler: () => Math.round(motor.luz.dim), gravar: v => mexer(l => { l.dim = v; }) }),
       deslizante({ rotulo: 'Estrobo', ler: () => motor.luz.estrobo, gravar: v => mexer(l => { l.estrobo = v; }), formato: v => v ? v + '%' : 'Desligado' }))),
     h('section.grupo', null, h('h2', null, 'Cor'), cores, h('div.linha-giro', null, girar('cor', 'fixa', 'Cor'), vel('cor', () => motor.luz.cor.modo !== 'fixa'))),
+    h('section.grupo', null, h('h2', null, 'Mais cores'), h('p.ajuda', null, 'As de duas trocam na batida. Segure uma pra mudar ou apagar.'), duplas),
     h('section.grupo', null, h('h2', null, 'Gobo'), gobos, h('div.linha-giro', null, girar('gobo', 'fixo', 'Gobo'), vel('gobo', () => motor.luz.gobo.modo !== 'fixo'),
       deslizante({ rotulo: 'Tremer', ativo: () => motor.luz.gobo.modo === 'fixo' && motor.luz.gobo.n > 0, ler: () => motor.luz.gobo.treme, gravar: v => mexer(l => { l.gobo.treme = v; }), formato: v => v ? v + '%' : 'Parado' }))),
     h('section.grupo', null, h('h2', null, 'Prisma'), h('div.linha-giro', null,
@@ -2073,7 +2202,7 @@ function restaurarProntas() {
 /* ---- abas ---- */
 
 const TELAS = {
-  cenas: ['Cenas', telaCenas], luz: ['Luz', telaLuz], movimento: ['Movimento', telaMovimento],
+  cenas: ['Cenas', telaCenas], estrobo: ['Estrobo', telaEstrobo], luz: ['Luz', telaLuz], movimento: ['Movimento', telaMovimento],
   sequencias: ['Sequências', telaSequencias], ajustes: ['Ajustes', telaAjustes]
 };
 function abrirTela(nome) {
@@ -2112,7 +2241,7 @@ function abrirTeste() {
   const a = muveModelo(), p = a.perfil;
   const antes = { luz: copia(motor.luz), geral: motor.geral, blackout: motor.blackout };
   if (motor.seq) pararSequencia();
-  Object.assign(motor, { geral: 100, blackout: false, macro: 'manual', cru: null, cena: null });
+  Object.assign(motor, { geral: 100, blackout: false, macro: 'manual', cru: null, cena: null, estroboCor: null });
 
   let atual = 0;
   const anda = document.createElement('i'), conta = h('span.dica'), corpo = h('div.corpo-teste'), rodape = h('div.acoes');
@@ -2237,7 +2366,7 @@ let ultimoDesenho = 0, corAntes = '';
 requestAnimationFrame(function quadro() {
   const t = agora(), l = motor.luz;
   avancar(t);
-  const mexendo = l.mov.tipo !== 'parado' || l.estrobo || motor.estroboSeguro || motor.flash || motor.animar || palco.arrasto || l.prisma.modo === 'gira' || l.cor.modo !== 'fixa'
+  const mexendo = l.mov.tipo !== 'parado' || l.estrobo || motor.estroboSeguro || motor.flash || motor.animar || palco.arrasto || l.prisma.modo === 'gira' || motor.estroboCor || corDeAgora().modo !== 'fixa' || corDeAgora().extra || motor.corProva
     || l.gobo.modo !== 'fixo' || l.gobo.treme || motor.transicao.x || motor.transicao.dim || t < motor.escuroAte + 60 || t - motor.inicioMov < 2000;
   if (t - ultimoDesenho > (palco.arrasto ? 0 : mexendo ? 28 : 100)) { desenharPalco(t); ultimoDesenho = t; }
   const cor = corAgora(t);
