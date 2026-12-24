@@ -1,14 +1,47 @@
+# Monta o app Android e testa num tablet virtual. O resultado vai pro branch app-saida.
 name: App Android
 on:
   push:
     branches: [app-android]
 permissions:
   contents: write
+concurrency:
+  group: app
+  cancel-in-progress: true
 jobs:
-  montar:
+  app:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Ferramentas do Android nesta máquina
+      - uses: actions/checkout@v4
+      - name: Montar
         run: |
-          echo "SDK: $ANDROID_HOME"; ls $ANDROID_HOME; ls $ANDROID_HOME/build-tools $ANDROID_HOME/platforms; java -version; ls -la /dev/kvm || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E "system-images;android-3[4-6](\.[0-9])?;google_apis[a-z_]*;x86_64" | head -20
+          ./construir.sh normal && ./construir.sh teste
+          keytool -genkeypair -keystore saida/temp.p12 -storepass temporaria -alias t -keyalg RSA -keysize 2048 -validity 30 -dname CN=teste 2>/dev/null
+          assina() { "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks saida/temp.p12 --ks-pass pass:temporaria --out "$2" "$1"; }
+          assina saida/teste/painel-do-muve.apk saida/teste/a.apk && mv saida/teste/a.apk saida/teste/painel-do-muve.apk
+          assina saida/normal/painel-do-muve.apk saida/normal/assinado-teste.apk
+      - name: Ligar o tablet virtual
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
+          I='system-images;android-36;google_apis_tablet;x86_64'
+          yes | sdkmanager --install emulator platform-tools "$I" > /dev/null
+          echo no | avdmanager create avd -n tablet -k "$I" -d pixel_tablet
+          nohup emulator -avd tablet -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulador.txt 2>&1 &
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; input keyevent 82'
+          adb shell getprop ro.build.version.release; adb shell wm size
+          for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 0; done
+      - name: Testar
+        run: |
+          export PATH=$ANDROID_HOME/platform-tools:$PATH
+          pip install -q websocket-client
+          python3 -u teste/testar.py
+      - name: Entregar
+        if: always()
+        run: |
+          mkdir -p entrega/provas && cp saida/normal/painel-do-muve.apk entrega/ || true
+          cp saida/provas/* entrega/provas/ || true; cp "$ANDROID_HOME/build-tools/36.0.0/lib/apksigner.jar" entrega/
+          cd entrega && git init -q && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Saída de ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:app-saida
