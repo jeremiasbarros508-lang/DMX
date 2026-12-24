@@ -25,8 +25,9 @@ Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, luz, mo
 
 ## Se não conectar
 
-- **O adaptador não aparece na lista:** falta parear no Bluetooth (passo 3).
-- **No Windows aparecem duas portas "Serial padrão por link Bluetooth":** tente uma. Se não conectar, escolha a outra.
+- **Lista vazia no tablet:** em Config. > Aplicativos > Chrome > Permissões > Dispositivos próximos, marque Permitir. Depois toque em Forçar parada e abra o painel de novo.
+- **Lista vazia no Windows:** confira se o computador tem Bluetooth e se o RY- está pareado (passo 3).
+- **Nas configurações de Bluetooth ele não conecta:** é normal, lá ele fica só pareado. Quem conecta é o painel.
 - **Conectou, mas nada mexe:** confira o cabo no DMX IN, o endereço A001 e o modo DMX do muve.
 - **Cai muito no notebook:** desligue o Wi-Fi ou use a rede de 5 GHz.
 
