@@ -1,6 +1,6 @@
 # Painel do muve
 
-Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo por cor, laser, luz, movimento, sequências e batida da música.
+Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo por cor, laser, spider, luz, movimento, sequências e batida da música.
 
 **Abrir o painel:** https://jeremiasbarros508-lang.github.io/DMX/
 
@@ -21,7 +21,7 @@ Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo
 ## Usar sem internet
 
 - **Tablet Android:** abra o link uma vez com internet, vá no menu do Chrome e escolha **Instalar app**. Depois ele abre sozinho, sem internet.
-- **Windows:** baixe o `index.html` deste repositório e abra com dois cliques. É um arquivo só.
+- **Windows:** abra o link no Chrome ou no Edge e instale pelo ícone na barra de endereço. Evite abrir o `index.html` baixado: aberto do disco, o navegador pode perder as cenas que você gravou.
 
 ## Se não conectar
 
@@ -38,9 +38,10 @@ Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo
 - Em **Mais cores** ficam as de duas cores, que trocam na batida. **Nova cor** cria outras.
 - **Equipamentos:** a faixa de cima tem um botão pra cada um. Toque no nome pra controlar só ele, ou em **Todos**. O botão de ligar acende e apaga só aquele. O **+** adiciona mais. **Desligar tudo**, do lado do Blackout, apaga todos e para sequências e movimento.
 - **Laser:** já vem no painel, no endereço 13. Pra colocar outro, use o **+**. Já vem com a tabela dos lasers RGB de animação (SOG-1100RGB, modo simples de 6 canais); pra outro modelo, escolha **Outro laser** e copie a tabela do manual. Ligue o DMX OUT do muve no DMX IN do laser. Ele fica apagado ao abrir o painel e no blackout.
+- **Spider ST-803:** já vem no painel, no endereço 19. No menu dele, `CHND` em **15CH** e `ADDR` em **A019**. Ele acompanha a cor e o brilho das cenas; na aba **Spider** você acende cada LED das duas barras e escolhe os programas internos. A tabela é a de spiders iguais no papel (8 LEDs de 5 W, 15 canais), porque o fabricante não publica a dele.
 - Nunca aponte o laser pra altura dos olhos.
 - No teclado do notebook: espaço é o blackout, 1 a 9 entram nas cenas, as setas apontam o feixe.
-- Dá pra adicionar outros muves, lasers e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
+- Dá pra adicionar outros muves, spiders, lasers e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
 - Estrobo pode causar crise em quem tem epilepsia fotossensível. Avise o público.
 
 ## Arquivos
