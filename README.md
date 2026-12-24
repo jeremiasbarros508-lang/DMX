@@ -36,7 +36,8 @@ Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo
 - Cenas e ajustes ficam salvos no aparelho em que você criou. Pra levar pra outro, use Ajustes > Cópia de segurança.
 - Na aba **Estrobo**, cada cor tem o seu: toque liga, toque de novo desliga. O movimento continua por baixo.
 - Em **Mais cores** ficam as de duas cores, que trocam na batida. **Nova cor** cria outras.
-- **Laser:** adicione em Ajustes > Aparelhos > Laser. Já vem com a tabela dos lasers RGB de animação (SOG-1100RGB, modo simples de 6 canais); pra outro modelo, escolha **Outro laser** e copie a tabela do manual. Ligue o DMX OUT do muve no DMX IN do laser. Ele fica apagado ao abrir o painel e no blackout.
+- **Equipamentos:** a faixa de cima tem um botão pra cada um. Toque no nome pra controlar só ele, ou em **Todos**. O botão de ligar acende e apaga só aquele. O **+** adiciona mais. **Desligar tudo**, do lado do Blackout, apaga todos e para sequências e movimento.
+- **Laser:** já vem no painel, no endereço 13. Pra colocar outro, use o **+**. Já vem com a tabela dos lasers RGB de animação (SOG-1100RGB, modo simples de 6 canais); pra outro modelo, escolha **Outro laser** e copie a tabela do manual. Ligue o DMX OUT do muve no DMX IN do laser. Ele fica apagado ao abrir o painel e no blackout.
 - Nunca aponte o laser pra altura dos olhos.
 - No teclado do notebook: espaço é o blackout, 1 a 9 entram nas cenas, as setas apontam o feixe.
 - Dá pra adicionar outros muves, lasers e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
