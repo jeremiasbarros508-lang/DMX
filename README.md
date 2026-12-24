@@ -1,6 +1,6 @@
 # Painel do muve
 
-Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo por cor, luz, movimento, sequências e batida da música.
+Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo por cor, laser, luz, movimento, sequências e batida da música.
 
 **Abrir o painel:** https://jeremiasbarros508-lang.github.io/DMX/
 
@@ -36,8 +36,10 @@ Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, estrobo
 - Cenas e ajustes ficam salvos no aparelho em que você criou. Pra levar pra outro, use Ajustes > Cópia de segurança.
 - Na aba **Estrobo**, cada cor tem o seu: toque liga, toque de novo desliga. O movimento continua por baixo.
 - Em **Mais cores** ficam as de duas cores, que trocam na batida. **Nova cor** cria outras.
+- **Laser:** adicione em Ajustes > Aparelhos > Laser. Já vem com a tabela dos lasers RGB de animação (SOG-1100RGB, modo simples de 6 canais); pra outro modelo, escolha **Outro laser** e copie a tabela do manual. Ligue o DMX OUT do muve no DMX IN do laser. Ele fica apagado ao abrir o painel e no blackout.
+- Nunca aponte o laser pra altura dos olhos.
 - No teclado do notebook: espaço é o blackout, 1 a 9 entram nas cenas, as setas apontam o feixe.
-- Dá pra adicionar outros muves e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
+- Dá pra adicionar outros muves, lasers e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
 - Estrobo pode causar crise em quem tem epilepsia fotossensível. Avise o público.
 
 ## Arquivos
