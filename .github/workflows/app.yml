@@ -1,0 +1,14 @@
+name: App Android
+on:
+  push:
+    branches: [app-android]
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ferramentas do Android nesta máquina
+        run: |
+          echo "SDK: $ANDROID_HOME"; ls $ANDROID_HOME; ls $ANDROID_HOME/build-tools $ANDROID_HOME/platforms; java -version; ls -la /dev/kvm || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E "system-images;android-3[4-6](\.[0-9])?;google_apis[a-z_]*;x86_64" | head -20
