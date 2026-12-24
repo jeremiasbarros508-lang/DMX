@@ -40,6 +40,8 @@ jobs:
             adb emu kill || true; pkill -9 -f qemu-system || true; sleep 3
           done
           [ -n "$ok" ]; adb shell input keyevent 82
+          adb shell settings put secure immersive_mode_confirmations confirmed
+          adb shell wm size 1280x800; adb shell wm density 160; sleep 15
           adb shell getprop ro.build.version.release; adb shell wm size
           for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 0; done
       - name: Testar

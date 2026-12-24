@@ -15,12 +15,16 @@ def confere(nome, cond, extra=''):
     print('  ok    ' if cond else '  FALHOU', nome, extra, flush=True)
 
 def adb(*a, prazo=60):
-    r = subprocess.run(['adb', *a], capture_output=True, timeout=prazo)
+    for vez in range(2):
+        try: r = subprocess.run(['adb', *a], capture_output=True, timeout=prazo); break
+        except subprocess.TimeoutExpired: print('    demorou:', ' '.join(a)[:80], flush=True)
+    else: return ''
     return r.stdout.decode(errors='replace') + r.stderr.decode(errors='replace')
 def foto(nome):
-    open(f'saida/provas/{nome}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+    try: open(f'saida/provas/{nome}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+    except subprocess.TimeoutExpired: print('    sem foto', nome, flush=True)
 def tela_android():
-    adb('shell', 'uiautomator', 'dump', '/sdcard/t.xml')
+    adb('shell', 'uiautomator', 'dump', '/sdcard/t.xml', prazo=40)
     return adb('exec-out', 'cat', '/sdcard/t.xml')
 def textos(x): return [t for t in re.findall(r' text="([^"]+)"', x)]
 def toca_android(padrao, prazo=20):
