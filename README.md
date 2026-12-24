@@ -1,0 +1,48 @@
+# Painel do muve
+
+Painel pra controlar moving head beam de 12 canais por Bluetooth: cenas, luz, movimento, sequências e batida da música.
+
+**Abrir o painel:** https://jeremiasbarros508-lang.github.io/DMX/
+
+## O que precisa
+
+- Adaptador Bluetooth **USB-RDMX Mini** (o do app RY-AI), na tomada USB e ligado no DMX IN do muve.
+- **Windows** com Chrome ou Edge, ou **tablet/celular Android** com Chrome 138 ou mais novo.
+- No iPhone e no iPad o painel abre só como simulação, porque o navegador da Apple não acessa esse Bluetooth.
+
+## Primeira vez
+
+1. No menu do muve: `Addr` em **A001**, `CHnd` em **12CH**, `SLnd` em **DMX**.
+2. Feche o app RY-AI no celular. O adaptador aceita um aparelho por vez.
+3. Nas configurações de Bluetooth do Windows ou do tablet, pareie o aparelho com nome começando em **RY-**.
+4. Abra o painel, toque em **Sem adaptador** e depois em **Escolher adaptador**.
+5. Toque em **Fazer o teste**. Ele mexe em um canal por vez e aprende as cores e os gobos do seu muve. Leva uns 3 minutos.
+
+## Usar sem internet
+
+- **Tablet Android:** abra o link uma vez com internet, vá no menu do Chrome e escolha **Instalar app**. Depois ele abre sozinho, sem internet.
+- **Windows:** baixe o `index.html` deste repositório e abra com dois cliques. É um arquivo só.
+
+## Se não conectar
+
+- **O adaptador não aparece na lista:** falta parear no Bluetooth (passo 3).
+- **No Windows aparecem duas portas "Serial padrão por link Bluetooth":** tente uma. Se não conectar, escolha a outra.
+- **Conectou, mas nada mexe:** confira o cabo no DMX IN, o endereço A001 e o modo DMX do muve.
+- **Cai muito no notebook:** desligue o Wi-Fi ou use a rede de 5 GHz.
+
+## Bom saber
+
+- Cenas e ajustes ficam salvos no aparelho em que você criou. Pra levar pra outro, use Ajustes > Cópia de segurança.
+- No teclado do notebook: espaço é o blackout, 1 a 9 entram nas cenas, as setas apontam o feixe.
+- Dá pra adicionar outros muves e PAR LED em Ajustes > Aparelhos, cada um com seu endereço.
+- Estrobo pode causar crise em quem tem epilepsia fotossensível. Avise o público.
+
+## Arquivos
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | O painel inteiro: tela, motor e conexão |
+| `sw.js`, `manifest.webmanifest`, `icone-*.png` | Instalação no tablet e uso sem internet |
+| `LICENCAS.md` | Licenças do protocolo e das fontes |
+
+A tabela de canais é a do manual do LL-100MMB. O protocolo do adaptador vem do projeto [JL_SPP-ProtocolLib-DMX](https://github.com/Tom-Rfid/JL_SPP-ProtocolLib-DMX) (Techmelec, licença MIT).
