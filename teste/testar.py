@@ -117,7 +117,7 @@ def teste_completo():
     p("window.fps_=0;(function f(){fps_++;requestAnimationFrame(f)})();1")
     for _ in range(6):
         n0, f0, t0 = len(le(con)[0]), p('fps_'), time.time(); time.sleep(3); n1, f1, dt = len(le(con)[0]), p('fps_'), time.time() - t0
-        print(f'    chegando {(n1 - n0) / dt:.1f} quadros/s, tela a {(f1 - f0) / dt:.0f} fps, taxa', p('saida.taxa'), p(ESTADO), flush=True)
+        print(f'    chegando {(n1 - n0) / dt:.1f} quadros/s, tela a {(f1 - f0) / dt:.0f} fps,', p(ESTADO), flush=True)
     q, _ = le(con); no_ar = [v for pos, v in q][n0:]
     # O tablet virtual desenha sem placa de vídeo, bem mais devagar que um de verdade: aqui basta não travar.
     confere('com movimento os quadros não param', (n1 - n0) / dt > 3, f'{(n1 - n0) / dt:.1f}')
